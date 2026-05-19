@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://1xxakbm67khf"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_parent"]
+[ext_resource type="Script" uid="uid://cvg7kl5ur7ks4" path="res://Scripts/Items/Consumable/S_ItemReroll.gd" id="2_fc36o"]
+[ext_resource type="Texture2D" uid="uid://cb7v8cc45hiqe" path="res://Sprites/Items/Consomables/SP_Dice.png" id="3_fc36o"]
+
+[node name="SC_ItemReroll" instance=ExtResource("1_parent")]
+
+[node name="Interact" parent="." index="1"]
+script = ExtResource("2_fc36o")
+item_name = "Dice"
+item_description = "Swap Wingman's items for others at random."
+value = 100
+item_type = 2
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+texture = ExtResource("3_fc36o")

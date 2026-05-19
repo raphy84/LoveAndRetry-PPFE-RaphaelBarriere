@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://d1cxc2amqbpto"]
+
+[ext_resource type="Script" uid="uid://hy6urswdk6om" path="res://Scripts/Effects/Projectile/S_Bullet.gd" id="1_bullet"]
+[ext_resource type="Resource" uid="uid://cklftw55fe3w8" path="res://Ressources/Entities/PlayerStats.tres" id="2_player_stats"]
+[ext_resource type="Texture2D" uid="uid://cakmg1n7owade" path="res://Sprites/Items/XXXPlaceHolderItemsXXX/staff22.png" id="3_gjwg0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arrow"]
+size = Vector2(29, 12)
+
+[node name="SC_FalseHope_Arrow" type="Area2D" node_paths=PackedStringArray("Self")]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_bullet")
+Self = NodePath(".")
+resource = ExtResource("2_player_stats")
+damage = 40.0
+knock_back = 250.0
+speed = 750.0
+gravity_force = 0.0
+lifetime = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, 0)
+shape = SubResource("RectangleShape2D_arrow")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 5
+rotation = 2.3561945
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_gjwg0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

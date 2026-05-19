@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://vurs08iia7xg"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_parent"]
+[ext_resource type="Script" uid="uid://bwhulpaen2g1t" path="res://Scripts/Items/Consumable/S_ItemHeal.gd" id="2_k45lo"]
+[ext_resource type="PackedScene" uid="uid://clrc27gnrhxit" path="res://Prefabs/Items/Loots/SC_LootHeal.tscn" id="3_vetci"]
+[ext_resource type="Texture2D" uid="uid://cwuiciowlm5k" path="res://Sprites/Items/Consomables/SP_HealPotionBig.png" id="4_vetci"]
+
+[node name="SC_ItemHealBig" instance=ExtResource("1_parent")]
+
+[node name="Interact" parent="." index="1"]
+script = ExtResource("2_k45lo")
+heal_loot_scene = ExtResource("3_vetci")
+heal_percentage = 75.0
+item_name = "Big Desire potion"
+item_description = "Heal 75% of your maximum life."
+value = 100
+item_type = 2
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+position = Vector2(0, -3)
+texture = ExtResource("4_vetci")

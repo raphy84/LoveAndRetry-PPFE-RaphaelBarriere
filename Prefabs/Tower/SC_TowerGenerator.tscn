@@ -1,0 +1,23 @@
+[gd_scene load_steps=14 format=3 uid="uid://bvevmxhmo0ckt"]
+
+[ext_resource type="Script" uid="uid://bunswu5hrfbg1" path="res://Scripts/Tower/S_TowerGenerator.gd" id="1_83w6a"]
+[ext_resource type="PackedScene" uid="uid://c6y8n3m2k5x2" path="res://Prefabs/Tower/Rooms/DefaultRooms/SC_DefaultRoom.tscn" id="2_3pws2"]
+[ext_resource type="PackedScene" uid="uid://b5x7n2m1j5x1" path="res://Prefabs/Tower/Rooms/SafeRooms/SC_SafeRoomCB1.tscn" id="3_7suga"]
+[ext_resource type="PackedScene" uid="uid://dybeibeaphow6" path="res://Prefabs/Tower/Rooms/DefaultRooms/SC_DefaultRoom2.tscn" id="3_x4iga"]
+[ext_resource type="PackedScene" uid="uid://ttvrocvonwo1" path="res://Prefabs/Tower/Rooms/SafeRooms/SC_SafeRoomB1.tscn" id="4_7suga"]
+[ext_resource type="PackedScene" uid="uid://bi18iwuxylbt2" path="res://Prefabs/Tower/Rooms/DefaultRooms/SC_DefaultRoom3.tscn" id="4_lelhr"]
+[ext_resource type="PackedScene" uid="uid://d71ao4p3l5x3" path="res://Prefabs/Tower/Rooms/FightRooms/SC_FightRoom.tscn" id="4_xgl4r"]
+[ext_resource type="PackedScene" uid="uid://0vnwh3u02can" path="res://Prefabs/Tower/Rooms/DefaultRooms/SC_DefaultRoom4.tscn" id="5_82brq"]
+[ext_resource type="PackedScene" uid="uid://cs7biftxtyexq" path="res://Prefabs/Tower/Rooms/SafeRooms/SC_SafeRoomW1.tscn" id="5_xgl4r"]
+[ext_resource type="PackedScene" uid="uid://d3y1cbu3c6aud" path="res://Prefabs/Tower/Rooms/DefaultRooms/SC_DefaultRoom5.tscn" id="6_pr1on"]
+[ext_resource type="PackedScene" uid="uid://dwb4cmt4nruah" path="res://Prefabs/Tower/Rooms/SC_BossRoom.tscn" id="7_xgl4r"]
+[ext_resource type="PackedScene" uid="uid://ddt8qob2e2i3x" path="res://Prefabs/Tower/Rooms/FightRooms/SC_FightRoom2.tscn" id="9_n3ju7"]
+[ext_resource type="PackedScene" uid="uid://bubmiply7ynqv" path="res://Prefabs/Tower/Rooms/FightRooms/SC_FightRoom3.tscn" id="10_qcw66"]
+
+[node name="SC_TowerGenerator" type="Node2D" node_paths=PackedStringArray("root_tower")]
+script = ExtResource("1_83w6a")
+root_tower = NodePath(".")
+default_rooms = Array[PackedScene]([ExtResource("2_3pws2"), ExtResource("3_x4iga"), ExtResource("4_lelhr"), ExtResource("5_82brq"), ExtResource("6_pr1on")])
+safe_rooms = Array[PackedScene]([ExtResource("3_7suga"), ExtResource("4_7suga"), ExtResource("5_xgl4r")])
+fight_rooms = Array[PackedScene]([ExtResource("4_xgl4r"), ExtResource("9_n3ju7"), ExtResource("10_qcw66")])
+boss_room = ExtResource("7_xgl4r")

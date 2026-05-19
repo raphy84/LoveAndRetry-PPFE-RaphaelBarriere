@@ -1,0 +1,86 @@
+[gd_scene load_steps=11 format=3 uid="uid://bfpqvj801c23b"]
+
+[ext_resource type="Script" uid="uid://n4p5c157ww63" path="res://Scripts/Buildings/S_Starter.gd" id="1_bykn8"]
+[ext_resource type="Texture2D" uid="uid://bdwh1uhj3qc65" path="res://Sprites/Decors/Walls/SP_WallTower1.png" id="1_u5r6l"]
+[ext_resource type="Resource" uid="uid://cklftw55fe3w8" path="res://Ressources/Entities/PlayerStats.tres" id="2_54kby"]
+[ext_resource type="Texture2D" uid="uid://dmnq5o8i8u5fv" path="res://Sprites/Inputs/Controller/xbox_button_a.png" id="4_grdto"]
+[ext_resource type="Script" uid="uid://drp7j3v8jhdng" path="res://Scripts/Widgets/Input/S_InputPromptSwapper.gd" id="5_cv7fa"]
+[ext_resource type="Texture2D" uid="uid://b7oxgd3trjkn7" path="res://Sprites/Inputs/Keyboard/keyboard_space.png" id="6_n5m8w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bykn8"]
+size = Vector2(50, 10)
+
+[sub_resource type="Animation" id="Animation_grdto"]
+resource_name = "CanPress"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ItemButton:self_modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.39215687), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cv7fa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ItemButton:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.39215687)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cv7fa"]
+_data = {
+&"CanPress": SubResource("Animation_grdto"),
+&"RESET": SubResource("Animation_cv7fa")
+}
+
+[node name="SC_Starter" type="Area2D"]
+script = ExtResource("1_bykn8")
+player = ExtResource("2_54kby")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_bykn8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-2.3092685e-15, -2.9999998)
+rotation = 1.5707964
+scale = Vector2(0.23458572, 1.7125362)
+texture = ExtResource("1_u5r6l")
+
+[node name="ItemButton" type="TextureRect" parent="." node_paths=PackedStringArray("target_node")]
+self_modulate = Color(1, 1, 1, 0.39215687)
+z_as_relative = false
+offset_left = -10.0
+offset_top = -58.0
+offset_bottom = -48.0
+scale = Vector2(2, 2)
+texture = ExtResource("4_grdto")
+expand_mode = 1
+script = ExtResource("5_cv7fa")
+keyboard_texture = ExtResource("6_n5m8w")
+gamepad_texture = ExtResource("4_grdto")
+target_node = NodePath(".")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_cv7fa")
+}
+autoplay = "CanPress"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

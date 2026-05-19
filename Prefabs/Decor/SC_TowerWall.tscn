@@ -1,0 +1,33 @@
+[gd_scene load_steps=13 format=3 uid="uid://d38gpcqns6exb"]
+
+[ext_resource type="Script" uid="uid://cjjsdlkl3vfx5" path="res://Scripts/Buildings/S_RandomBuilding.gd" id="1_phbro"]
+[ext_resource type="Texture2D" uid="uid://bdwh1uhj3qc65" path="res://Sprites/Decors/Walls/SP_WallTower1.png" id="1_rr44t"]
+[ext_resource type="Texture2D" uid="uid://cbdigsh1cj6em" path="res://Sprites/Decors/Walls/SP_WallTower2.png" id="3_amvlu"]
+[ext_resource type="Texture2D" uid="uid://qegmlowcljf4" path="res://Sprites/Decors/Walls/SP_WallTower3.png" id="4_rakxa"]
+[ext_resource type="Texture2D" uid="uid://6vfn6ci4yaq5" path="res://Sprites/Decors/Walls/SP_WallTower4.png" id="5_uysyg"]
+[ext_resource type="Texture2D" uid="uid://c50g3fwpedvpt" path="res://Sprites/Decors/Walls/SP_WallTower5.png" id="6_2kmsw"]
+[ext_resource type="Texture2D" uid="uid://774ylomb677b" path="res://Sprites/Decors/Walls/SP_WallTower6.png" id="7_dpi0u"]
+[ext_resource type="Texture2D" uid="uid://bb0j27kwp4jap" path="res://Sprites/Decors/Walls/SP_WallTower7.png" id="8_kgyqy"]
+[ext_resource type="Texture2D" uid="uid://bg5t1140sy77x" path="res://Sprites/Decors/Walls/SP_WallTower8.png" id="9_p87gw"]
+[ext_resource type="Texture2D" uid="uid://cyuj8tpr6aqnk" path="res://Sprites/Decors/Walls/SP_WallTower9.png" id="10_84uwp"]
+[ext_resource type="Texture2D" uid="uid://c4sy37y5hijcp" path="res://Sprites/Decors/Walls/SP_WallTower10.png" id="11_7y2cf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_velm5"]
+size = Vector2(25, 30)
+
+[node name="S_TowerWall" type="StaticBody2D" node_paths=PackedStringArray("building_sprite")]
+collision_layer = 50180
+collision_mask = 50180
+script = ExtResource("1_phbro")
+building_sprite = NodePath("UnidirectionnellesPlatforms")
+textures_list = Array[CompressedTexture2D]([ExtResource("1_rr44t"), ExtResource("3_amvlu"), ExtResource("4_rakxa"), ExtResource("5_uysyg"), ExtResource("6_2kmsw"), ExtResource("7_dpi0u"), ExtResource("8_kgyqy"), ExtResource("9_p87gw"), ExtResource("10_84uwp"), ExtResource("11_7y2cf")])
+is_on_hole = true
+
+[node name="UnidirectionnellesPlatforms" type="Sprite2D" parent="."]
+visibility_layer = 2
+z_index = 1
+texture = ExtResource("1_rr44t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.5, 0)
+shape = SubResource("RectangleShape2D_velm5")

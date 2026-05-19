@@ -1,0 +1,2 @@
+extends S_ParentRoom
+class_name SafeRoom

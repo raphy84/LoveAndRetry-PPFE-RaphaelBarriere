@@ -1,0 +1,119 @@
+[gd_scene load_steps=10 format=3 uid="uid://ckqaxjv3defep"]
+
+[ext_resource type="Script" uid="uid://c8o6n46i2eb21" path="res://Scripts/PNJ/Wingman/S_Wingman.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://cklftw55fe3w8" path="res://Ressources/Entities/PlayerStats.tres" id="2_stats"]
+[ext_resource type="Texture2D" uid="uid://c5f3lknp5qkqx" path="res://Sprites/PNG/SP_Wingman.png" id="3_uu536"]
+[ext_resource type="PackedScene" uid="uid://cwuxp3pfnrea2" path="res://Prefabs/Items/SC_ItemSpawner.tscn" id="4_spawner"]
+
+[sub_resource type="Animation" id="Animation_char_disappear"]
+resource_name = "Character_Disappear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Design:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.470588, 0, 1), Color(1, 0.470588, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Design:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_interact_disappear"]
+resource_name = "Interact_Disappear"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RerollZone:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.3), Color(1, 1, 1, 1), Color(1, 1, 1, 0.3), Color(1, 1, 1, 1), Color(1, 1, 1, 0.3), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RerollZone:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_fail"]
+resource_name = "NotEnoughGold"
+length = 0.5
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wingman"]
+_data = {
+&"Character_Disappear": SubResource("Animation_char_disappear"),
+&"Interact_Disappear": SubResource("Animation_interact_disappear"),
+&"NotEnoughGold": SubResource("Animation_fail")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prox"]
+size = Vector2(164, 45)
+
+[node name="SC_Wingman" type="Node2D" node_paths=PackedStringArray("spawners", "reroll_spawn_point", "fail_animator", "proximity_area", "focus_anchor")]
+script = ExtResource("1_script")
+spawners = [NodePath("Spawners/Spawner1"), NodePath("Spawners/Spawner2"), NodePath("Spawners/Spawner3")]
+reroll_spawn_point = NodePath("RerollZone")
+fail_animator = NodePath("CharacterAnimator")
+proximity_area = NodePath("ProximityArea")
+focus_anchor = NodePath("ProximityArea/CollisionShape2D")
+data = ExtResource("2_stats")
+max_rerolls = 1
+
+[node name="Design" type="Sprite2D" parent="."]
+modulate = Color(0.9999998, 0.57302034, 0.31646255, 1)
+z_index = -1
+position = Vector2(0, -16)
+texture = ExtResource("3_uu536")
+flip_h = true
+region_rect = Rect2(0, 0, 84, 84)
+
+[node name="CharacterAnimator" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_wingman")
+}
+
+[node name="Spawners" type="Node2D" parent="."]
+position = Vector2(20, 0)
+
+[node name="Spawner1" parent="Spawners" instance=ExtResource("4_spawner")]
+position = Vector2(0, -6)
+
+[node name="Spawner2" parent="Spawners" instance=ExtResource("4_spawner")]
+position = Vector2(30, -6)
+
+[node name="Spawner3" parent="Spawners" instance=ExtResource("4_spawner")]
+position = Vector2(60, -6)
+
+[node name="ProximityArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ProximityArea"]
+position = Vector2(22, -22.5)
+shape = SubResource("RectangleShape2D_prox")
+
+[node name="RerollZone" type="Node2D" parent="."]
+position = Vector2(-40, -12)

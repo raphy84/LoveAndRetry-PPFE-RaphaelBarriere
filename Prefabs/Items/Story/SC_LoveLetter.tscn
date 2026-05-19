@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4fej6emet1jx"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_ffqhj"]
+[ext_resource type="Texture2D" uid="uid://q6j1ksn2mq1e" path="res://Sprites/Items/Story/SP_LoveLetter.png" id="2_v1odv"]
+
+[node name="SC_LoveLetter" instance=ExtResource("1_ffqhj")]
+
+[node name="Interact" parent="." index="1"]
+gravity = 50.0
+item_name = "Love Letter"
+item_description = "I don't know how long it will take, but no matter how far away you are from me, I know you exist. Come to me, my love.
+Signed, your love."
+gravity = 50.0
+friction_x = 30.0
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+texture = ExtResource("2_v1odv")

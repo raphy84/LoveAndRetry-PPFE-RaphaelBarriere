@@ -1,0 +1,153 @@
+[gd_scene load_steps=14 format=3 uid="uid://bri37mvpbiil1"]
+
+[ext_resource type="Script" uid="uid://c54mvs0djbl2f" path="res://Scripts/Entities/Ennemy/Flying/S_Nailer.gd" id="1_pkwvn"]
+[ext_resource type="Script" uid="uid://2ouekppp3dof" path="res://Scripts/Entities/S_HealthSystem.gd" id="2_ckh0q"]
+[ext_resource type="Resource" uid="uid://c0gkmpikslpqy" path="res://Ressources/Entities/MonstersStats.tres" id="3_6hrcx"]
+[ext_resource type="PackedScene" uid="uid://bbnkee3j128ge" path="res://Widgets/HUD/InGame/W_NumbersEffect.tscn" id="4_p5grl"]
+[ext_resource type="Texture2D" uid="uid://d1vkjp4w8wg53" path="res://Sprites/Ennemy/Nailer/SP_Nailer.png" id="5_pkwvn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pkwvn"]
+radius = 6.0827627
+
+[sub_resource type="Animation" id="Animation_p5grl"]
+resource_name = "Attack"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(170, 0, 34, 18), Rect2(204, 0, 34, 18)]
+}
+
+[sub_resource type="Animation" id="Animation_ckh0q"]
+resource_name = "ChargeAttack"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 34, 18), Rect2(34, 0, 34, 18), Rect2(68, 0, 34, 18), Rect2(102, 0, 34, 18), Rect2(136, 0, 34, 18)]
+}
+
+[sub_resource type="Animation" id="Animation_6hrcx"]
+resource_name = "Idle"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 34, 18)]
+}
+
+[sub_resource type="Animation" id="Animation_pkwvn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 34, 18)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p5grl"]
+_data = {
+&"Attack": SubResource("Animation_p5grl"),
+&"AttackPose": SubResource("Animation_ckh0q"),
+&"Idle": SubResource("Animation_6hrcx"),
+&"RESET": SubResource("Animation_pkwvn")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkwvn"]
+size = Vector2(1620, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ckh0q"]
+size = Vector2(13, 6)
+
+[node name="SC_Nailer" type="CharacterBody2D" node_paths=PackedStringArray("animator", "sprite", "health_systheme", "attack_zone", "health_sytem")]
+collision_layer = 2
+collision_mask = 16384
+script = ExtResource("1_pkwvn")
+animator = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2D")
+dash_time = 0.4
+dash_speed = 300.0
+stun_time = 3.0
+contact_damage = 7
+health_systheme = NodePath("CollisionShape2D")
+resource = ExtResource("3_6hrcx")
+attack_zone = NodePath("AttackZone")
+base_speed = 60.0
+speed_variation = 20.0
+circle_radius = 150.0
+float_amplitude = 50.0
+float_speed = 5.0
+min_height_above_player = 75.0
+health_sytem = NodePath("CollisionShape2D")
+AIR_CONTROL_X = 0.04
+AIR_CONTROL_Y = 1.7
+gravity = 0.0
+SOFT_BOUNCE_FORCE = 150.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." node_paths=PackedStringArray("body", "sprite")]
+shape = SubResource("CircleShape2D_pkwvn")
+script = ExtResource("2_ckh0q")
+body = NodePath("..")
+resource = ExtResource("3_6hrcx")
+numbers_effect = ExtResource("4_p5grl")
+sprite = NodePath("../Sprite2D")
+base_health = 35
+rest_time = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 5
+position = Vector2(7, 4.7683716e-07)
+texture = ExtResource("5_pkwvn")
+region_enabled = true
+region_rect = Rect2(0, 0, 34, 18)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Sprite2D")
+libraries = {
+&"": SubResource("AnimationLibrary_p5grl")
+}
+autoplay = "Idle"
+
+[node name="DetectionZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone"]
+shape = SubResource("RectangleShape2D_pkwvn")
+
+[node name="AttackZone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1025
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackZone"]
+position = Vector2(6.5, 0)
+shape = SubResource("RectangleShape2D_ckh0q")
+
+[connection signal="body_entered" from="DetectionZone" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="AttackZone" to="." method="_on_attack_zone_body_entered"]

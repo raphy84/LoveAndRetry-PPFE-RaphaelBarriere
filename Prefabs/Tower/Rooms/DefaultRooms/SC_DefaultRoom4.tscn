@@ -1,0 +1,647 @@
+[gd_scene load_steps=14 format=3 uid="uid://0vnwh3u02can"]
+
+[ext_resource type="Script" uid="uid://brwq1cgmco747" path="res://Scripts/Tower/Room/S_DefaultRoom.gd" id="1_3i70t"]
+[ext_resource type="PackedScene" uid="uid://d38gpcqns6exb" path="res://Prefabs/Decor/SC_TowerWall.tscn" id="2_p57ut"]
+[ext_resource type="PackedScene" uid="uid://bmrae4nvaxbtp" path="res://Prefabs/Entities/SC_MonsterSpawner.tscn" id="3_gaqnf"]
+[ext_resource type="PackedScene" uid="uid://bi2hgmf1lc5jb" path="res://Prefabs/Platforms/SC_OWPlatform.tscn" id="4_4bqlq"]
+[ext_resource type="PackedScene" uid="uid://ddi670oxa847f" path="res://Prefabs/Platforms/SC_PointPlatform.tscn" id="5_i0fqt"]
+[ext_resource type="Script" uid="uid://cjwpgmqiircwd" path="res://Ressources/Stats_Template.gd" id="6_4xcjh"]
+[ext_resource type="PackedScene" uid="uid://cwuxp3pfnrea2" path="res://Prefabs/Items/SC_ItemSpawner.tscn" id="7_wicya"]
+[ext_resource type="PackedScene" uid="uid://bxf2qtdveun73" path="res://Prefabs/Decor/SC_TowerHole.tscn" id="9_gaqnf"]
+
+[sub_resource type="Resource" id="Resource_p57ut"]
+resource_local_to_scene = true
+resource_name = "MonstersStats"
+script = ExtResource("6_4xcjh")
+
+[sub_resource type="Resource" id="Resource_gaqnf"]
+resource_local_to_scene = true
+resource_name = "MonstersStats"
+script = ExtResource("6_4xcjh")
+
+[sub_resource type="Resource" id="Resource_4bqlq"]
+resource_local_to_scene = true
+resource_name = "MonstersStats"
+script = ExtResource("6_4xcjh")
+
+[sub_resource type="Resource" id="Resource_i0fqt"]
+resource_local_to_scene = true
+resource_name = "MonstersStats"
+script = ExtResource("6_4xcjh")
+
+[sub_resource type="Resource" id="Resource_4xcjh"]
+resource_local_to_scene = true
+resource_name = "MonstersStats"
+script = ExtResource("6_4xcjh")
+
+[node name="SC_DefaultRoom" type="Node2D" node_paths=PackedStringArray("monster_spawners", "item_spawners", "entry_node", "exit_node")]
+script = ExtResource("1_3i70t")
+monster_spawners = [NodePath("SC_MonsterSpawner"), NodePath("SC_MonsterSpawner2"), NodePath("SC_MonsterSpawner3"), NodePath("SC_MonsterSpawner4"), NodePath("SC_MonsterSpawner5"), NodePath("SC_MonsterSpawner6"), NodePath("SC_MonsterSpawner7"), NodePath("SC_MonsterSpawner8")]
+item_spawners = [NodePath("SC_ItemSpawner"), NodePath("SC_ItemSpawner2"), NodePath("SC_ItemSpawner3"), NodePath("SC_ItemSpawner4")]
+room_name = "Default Zone"
+entry_node = NodePath("Entry")
+exit_node = NodePath("Exit")
+entry_size = 3
+exit_size = 3
+
+[node name="Entry" type="Node2D" parent="."]
+position = Vector2(0, -1)
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(0, -568)
+
+[node name="WallLeft1" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -15)
+rotation = 3.1415927
+
+[node name="WallLeft2" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -45)
+rotation = 3.1415927
+
+[node name="WallLeft3" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -75)
+rotation = 3.1415927
+
+[node name="WallLeft4" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -105)
+rotation = 3.1415927
+
+[node name="WallLeft5" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -135)
+rotation = 3.1415927
+
+[node name="WallLeft56" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-138, -87)
+rotation = -1.5707964
+
+[node name="WallLeft96" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-165, -87)
+rotation = -1.5707964
+
+[node name="WallLeft57" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-108, -87)
+rotation = -1.5707964
+
+[node name="WallLeft19" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -277)
+rotation = -6.2831855
+
+[node name="WallLeft113" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-139, -136)
+rotation = -6.2831855
+
+[node name="WallLeft139" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(180, -14)
+rotation = -6.2831855
+
+[node name="WallLeft140" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(180, -44)
+rotation = -6.2831855
+
+[node name="WallLeft20" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -257)
+rotation = -6.2831855
+
+[node name="WallLeft25" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -327)
+rotation = -6.2831855
+
+[node name="WallLeft26" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -307)
+rotation = -6.2831855
+
+[node name="WallLeft32" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -277)
+rotation = 3.1415927
+
+[node name="WallLeft33" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -257)
+rotation = 3.1415927
+
+[node name="WallLeft34" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -327)
+rotation = 3.1415927
+
+[node name="WallLeft35" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -307)
+rotation = 3.1415927
+
+[node name="WallLeft21" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -377)
+rotation = -6.2831855
+
+[node name="WallLeft23" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -357)
+rotation = -6.2831855
+
+[node name="WallLeft38" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -427)
+rotation = -6.2831855
+
+[node name="WallLeft39" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -407)
+rotation = -6.2831855
+
+[node name="WallLeft40" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -377)
+rotation = 3.1415927
+
+[node name="WallLeft41" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -357)
+rotation = 3.1415927
+
+[node name="WallLeft42" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -427)
+rotation = 3.1415927
+
+[node name="WallLeft44" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -453)
+rotation = -6.2831855
+
+[node name="WallLeft45" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -453)
+rotation = 3.1415927
+
+[node name="WallLeft43" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -407)
+rotation = 3.1415927
+
+[node name="WallLeft29" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-57, -252)
+rotation = -1.5707964
+
+[node name="WallLeft24" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-86, -252)
+rotation = -1.5707964
+
+[node name="WallLeft91" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(8, -413)
+rotation = 3.1415927
+
+[node name="WallLeft94" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(3, -406)
+rotation = -1.5707964
+
+[node name="WallLeft95" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-27, -406)
+rotation = -1.5707964
+
+[node name="WallLeft97" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(3, -420)
+rotation = 1.5707964
+
+[node name="WallLeft98" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-27, -420)
+rotation = 1.5707964
+
+[node name="WallLeft64" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -478)
+rotation = -6.2831855
+
+[node name="WallLeft66" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -478)
+rotation = 3.1415927
+
+[node name="WallLeft67" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -504)
+rotation = -6.2831855
+
+[node name="WallLeft68" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -504)
+rotation = 3.1415927
+
+[node name="WallLeft73" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-117, -524)
+rotation = -6.2831855
+
+[node name="WallLeft74" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-52, -524)
+rotation = 3.1415927
+
+[node name="WallLeft30" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-112, -252)
+rotation = -1.5707964
+
+[node name="WallLeft31" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-57, -531)
+rotation = 1.5707964
+
+[node name="WallLeft27" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-86, -531)
+rotation = 1.5707964
+
+[node name="WallLeft46" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-112, -531)
+rotation = 1.5707964
+
+[node name="WallLeft51" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(56, -70)
+rotation = -6.2831855
+
+[node name="WallLeft61" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(56, -50)
+rotation = -6.2831855
+
+[node name="WallLeft62" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(56, -120)
+rotation = -6.2831855
+
+[node name="WallLeft63" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(56, -100)
+rotation = -6.2831855
+
+[node name="WallLeft69" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(56, -170)
+rotation = -6.2831855
+
+[node name="WallLeft70" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(56, -150)
+rotation = -6.2831855
+
+[node name="WallLeft71" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(56, -220)
+rotation = -6.2831855
+
+[node name="WallLeft72" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(56, -200)
+rotation = -6.2831855
+
+[node name="WallLeft76" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(86, -250)
+rotation = -6.2831855
+
+[node name="WallLeft124" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(87, -45)
+rotation = -1.5707964
+
+[node name="WallLeft126" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(61, -45)
+rotation = -1.5707964
+
+[node name="WallLeft6" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -165)
+rotation = 3.1415927
+
+[node name="WallLeft7" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -195)
+rotation = 3.1415927
+
+[node name="WallLeft8" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -225)
+rotation = 3.1415927
+
+[node name="WallLeft9" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -255)
+rotation = 3.1415927
+
+[node name="WallLeft10" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -524)
+rotation = 3.1415927
+
+[node name="WallRight1" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -15)
+
+[node name="WallRight2" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -45)
+
+[node name="WallRight3" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -75)
+
+[node name="WallRight4" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -105)
+
+[node name="WallRight5" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -135)
+
+[node name="WallRight6" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -165)
+
+[node name="WallRight7" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -195)
+
+[node name="WallRight8" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -225)
+
+[node name="WallRight9" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -255)
+
+[node name="WallLeft17" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -285)
+rotation = 3.1415927
+
+[node name="WallLeft18" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -315)
+rotation = 3.1415927
+
+[node name="WallRight11" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -285)
+
+[node name="WallRight12" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -315)
+
+[node name="WallLeft11" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -345)
+rotation = 3.1415927
+
+[node name="WallLeft12" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -375)
+rotation = 3.1415927
+
+[node name="WallRight13" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -345)
+
+[node name="WallRight14" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -375)
+
+[node name="WallLeft36" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -405)
+rotation = 3.1415927
+
+[node name="WallLeft37" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -435)
+rotation = 3.1415927
+
+[node name="WallRight15" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -405)
+
+[node name="WallRight16" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -435)
+
+[node name="WallLeft114" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -465)
+rotation = 3.1415927
+
+[node name="WallLeft115" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -495)
+rotation = 3.1415927
+
+[node name="WallRight17" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -465)
+
+[node name="WallRight18" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -495)
+
+[node name="WallRight10" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -524)
+
+[node name="WallLeft13" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-268, -554)
+rotation = 3.1415927
+
+[node name="WallRight19" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(268, -554)
+
+[node name="SC_MonsterSpawner" parent="." instance=ExtResource("3_gaqnf")]
+position = Vector2(91, -487)
+
+[node name="SC_MonsterSpawner2" parent="." instance=ExtResource("3_gaqnf")]
+position = Vector2(-56, -172)
+
+[node name="WallLeft85" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-78, -136)
+rotation = 3.1415927
+
+[node name="WallLeft105" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-78, -106)
+rotation = 3.1415927
+
+[node name="WallLeft106" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-78, -93)
+rotation = 3.1415927
+
+[node name="WallLeft104" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-83, -87)
+rotation = -1.5707964
+
+[node name="WallLeft65" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-216, -117)
+rotation = 1.5707964
+
+[node name="WallLeft99" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-243, -117)
+rotation = 1.5707964
+
+[node name="WallLeft75" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-186, -117)
+rotation = 1.5707964
+
+[node name="WallLeft110" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-161, -117)
+rotation = 1.5707964
+
+[node name="WallLeft58" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-134, -141)
+rotation = 1.5707964
+
+[node name="WallLeft59" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-106, -141)
+rotation = 1.5707964
+
+[node name="WallLeft109" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-83, -141)
+rotation = 1.5707964
+
+[node name="WallLeft111" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(61, -225)
+rotation = 1.5707964
+
+[node name="WallLeft60" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-213, -63)
+rotation = -1.5707964
+
+[node name="WallLeft107" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-183, -69)
+rotation = 3.1415927
+
+[node name="WallLeft108" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-188, -64)
+rotation = -1.5707964
+
+[node name="WallLeft116" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-239, -42)
+rotation = 3.1415927
+
+[node name="WallLeft117" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(-244, -37)
+rotation = -1.5707964
+
+[node name="SC_MonsterSpawner7" parent="." instance=ExtResource("3_gaqnf")]
+position = Vector2(-20, -558)
+
+[node name="WallLeft128" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(267, -256)
+rotation = 1.5707964
+
+[node name="WallLeft130" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(117, -45)
+rotation = -1.5707964
+
+[node name="WallLeft131" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(237, -46)
+rotation = -1.5707964
+
+[node name="WallLeft141" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(222, -31)
+rotation = -1.5707964
+scale = Vector2(1.7563475, 2.7700298)
+
+[node name="WallLeft135" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(267, -46)
+rotation = -1.5707964
+
+[node name="WallLeft132" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(207, -46)
+rotation = -1.5707964
+
+[node name="WallLeft133" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(177, -45)
+rotation = -1.5707964
+
+[node name="WallLeft136" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(245, -9)
+rotation = -1.5707964
+
+[node name="WallLeft137" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(215, -9)
+rotation = -1.5707964
+
+[node name="WallLeft138" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(185, -9)
+rotation = -1.5707964
+
+[node name="WallLeft134" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(147, -45)
+rotation = -1.5707964
+
+[node name="WallLeft125" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(117, -256)
+rotation = 1.5707964
+
+[node name="WallLeft127" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(91, -256)
+rotation = 1.5707964
+
+[node name="WallLeft142" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(147, -256)
+rotation = 1.5707964
+
+[node name="WallLeft143" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(177, -256)
+rotation = 1.5707964
+
+[node name="WallLeft144" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(207, -256)
+rotation = 1.5707964
+
+[node name="WallLeft145" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(237, -256)
+rotation = 1.5707964
+
+[node name="WallLeft129" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(177, -228)
+rotation = -1.5707964
+scale = Vector2(-2.6349857, 5.79032)
+
+[node name="WallLeft90" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(215, -524)
+rotation = -6.2831855
+
+[node name="WallLeft147" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(250, -518)
+rotation = -1.5707964
+
+[node name="WallLeft148" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(220, -518)
+rotation = -1.5707964
+
+[node name="WallLeft149" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(250, -530)
+rotation = 1.5707964
+
+[node name="WallLeft150" parent="." instance=ExtResource("2_p57ut")]
+position = Vector2(220, -530)
+rotation = 1.5707964
+
+[node name="SC_MonsterSpawner8" parent="." instance=ExtResource("3_gaqnf")]
+position = Vector2(168, -353)
+
+[node name="SC_MonsterSpawner3" parent="." instance=ExtResource("3_gaqnf")]
+position = Vector2(112, -291)
+
+[node name="SC_MonsterSpawner4" parent="." instance=ExtResource("3_gaqnf")]
+position = Vector2(-108, -560)
+
+[node name="SC_MonsterSpawner6" parent="." instance=ExtResource("3_gaqnf")]
+position = Vector2(-18, -444)
+
+[node name="SC_MonsterSpawner5" parent="." instance=ExtResource("3_gaqnf")]
+position = Vector2(220, -557)
+
+[node name="SC_OWPlatform21" parent="." instance=ExtResource("4_4bqlq")]
+position = Vector2(19, -35)
+
+[node name="SC_OWPlatform22" parent="." instance=ExtResource("4_4bqlq")]
+position = Vector2(-42, -149)
+
+[node name="SC_OWPlatform23" parent="." instance=ExtResource("4_4bqlq")]
+position = Vector2(168, -333)
+
+[node name="SC_OWPlatform24" parent="." instance=ExtResource("4_4bqlq")]
+position = Vector2(92, -464)
+
+[node name="SC_OWPlatform26" parent="." instance=ExtResource("4_4bqlq")]
+position = Vector2(-13, -538)
+
+[node name="SC_OWPlatform25" parent="." instance=ExtResource("4_4bqlq")]
+position = Vector2(149, -464)
+
+[node name="SC_PointPlatform6" parent="." instance=ExtResource("5_i0fqt")]
+position = Vector2(103, -382)
+resource = SubResource("Resource_p57ut")
+
+[node name="SC_PointPlatform7" parent="." instance=ExtResource("5_i0fqt")]
+position = Vector2(-98, -16)
+resource = SubResource("Resource_gaqnf")
+
+[node name="SC_PointPlatform8" parent="." instance=ExtResource("5_i0fqt")]
+position = Vector2(-211, -226)
+resource = SubResource("Resource_4bqlq")
+
+[node name="SC_PointPlatform9" parent="." instance=ExtResource("5_i0fqt")]
+position = Vector2(-172, -354)
+resource = SubResource("Resource_i0fqt")
+
+[node name="SC_PointPlatform10" parent="." instance=ExtResource("5_i0fqt")]
+position = Vector2(-218, -473)
+resource = SubResource("Resource_4xcjh")
+
+[node name="SC_ItemSpawner" parent="." instance=ExtResource("7_wicya")]
+position = Vector2(215, -292)
+
+[node name="SC_ItemSpawner4" parent="." instance=ExtResource("7_wicya")]
+position = Vector2(-74, -556)
+
+[node name="SC_ItemSpawner2" parent="." instance=ExtResource("7_wicya")]
+position = Vector2(-209, -143)
+
+[node name="SC_ItemSpawner3" parent="." instance=ExtResource("7_wicya")]
+position = Vector2(1, -449)
+
+[node name="S_TowerWall22" parent="." instance=ExtResource("9_gaqnf")]
+position = Vector2(173.00002, -143)
+scale = Vector2(6.490405, 6.1836033)
+
+[node name="S_TowerWall23" parent="." instance=ExtResource("9_gaqnf")]
+position = Vector2(166, -128)
+scale = Vector2(6.490405, 6.1836033)
+
+[node name="S_TowerWall24" parent="." instance=ExtResource("9_gaqnf")]
+position = Vector2(-243, -63)
+
+[node name="S_TowerWall25" parent="." instance=ExtResource("9_gaqnf")]
+position = Vector2(-169, -102)
+scale = Vector2(5.96, 1.6000001)
+
+[node name="S_TowerWall26" parent="." instance=ExtResource("9_gaqnf")]
+position = Vector2(-84, -391.00003)
+scale = Vector2(1.519999, 8.439999)

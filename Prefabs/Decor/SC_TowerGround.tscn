@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://d0lw3i2saynbf"]
+
+[ext_resource type="Script" uid="uid://cjjsdlkl3vfx5" path="res://Scripts/Buildings/S_RandomBuilding.gd" id="1_1jaxk"]
+[ext_resource type="Texture2D" uid="uid://bjn5t61y1rr01" path="res://Sprites/Decors/Grounds/SP_GroundTower1.png" id="1_jcmve"]
+[ext_resource type="Texture2D" uid="uid://bfhvwdichp40l" path="res://Sprites/Decors/Grounds/SP_GroundTower2.png" id="3_qemt1"]
+[ext_resource type="Texture2D" uid="uid://dtb7rcuxahr3b" path="res://Sprites/Decors/Grounds/SP_GroundTower3.png" id="4_m41lk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_velm5"]
+size = Vector2(30, 25)
+
+[node name="S_TowerWall" type="StaticBody2D" node_paths=PackedStringArray("building_sprite")]
+collision_layer = 50180
+collision_mask = 50180
+script = ExtResource("1_1jaxk")
+building_sprite = NodePath("UnidirectionnellesPlatforms")
+textures_list = Array[CompressedTexture2D]([ExtResource("1_jcmve"), ExtResource("3_qemt1"), ExtResource("4_m41lk")])
+
+[node name="UnidirectionnellesPlatforms" type="Sprite2D" parent="."]
+visibility_layer = 2
+z_index = 1
+texture = ExtResource("1_jcmve")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_velm5")

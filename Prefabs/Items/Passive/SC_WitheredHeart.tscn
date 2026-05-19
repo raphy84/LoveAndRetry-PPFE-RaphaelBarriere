@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://b20ehbxb0a1o7"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_parent"]
+[ext_resource type="Script" uid="uid://dk6sqe6fh17x6" path="res://Scripts/Items/Passive/S_WitheredHeart.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://dqxnnoqtt4jeh" path="res://Sprites/Items/XXXPlaceHolderItemsXXX/RedPotion.png" id="3_sprite"]
+
+[node name="SC_WitheredHeart" instance=ExtResource("1_parent")]
+
+[node name="Interact" parent="." index="1"]
+gravity = 900.0
+script = ExtResource("2_script")
+item_name = "Withered Heart"
+item_description = "Heals the player for 50% of the damage they inflict on enemies, but drains 5 HP every 10 seconds."
+charisma = 25
+courage = 15
+ego = -70
+value = 150
+is_cursed = true
+gravity = 900.0
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+texture = ExtResource("3_sprite")

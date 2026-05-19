@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://cnhc857ejdo5a"]
+
+[ext_resource type="Script" uid="uid://djhacwscarmx2" path="res://Scripts/Entities/S_HealthSystem.gd" id="1_3afht"]
+[ext_resource type="Script" uid="uid://8we0gl63kgmp" path="res://Scripts/Entities/Ennemy/S_Dummy.gd" id="1_7di5h"]
+[ext_resource type="Texture2D" uid="uid://bd4qgun1w3xpp" path="res://icon.svg" id="1_ou5js"]
+[ext_resource type="Resource" uid="uid://c0gkmpikslpqy" path="res://Ressources/Entities/MonstersStats.tres" id="2_7di5h"]
+[ext_resource type="PackedScene" uid="uid://bbnkee3j128ge" path="res://Widgets/HUD/InGame/W_NumbersEffect.tscn" id="4_ptq7o"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v66f3"]
+height = 42.0
+
+[node name="SC_Dummy" type="CharacterBody2D" node_paths=PackedStringArray("health_sytem")]
+collision_layer = 6
+collision_mask = 4
+script = ExtResource("1_7di5h")
+health_sytem = NodePath("CollisionShape2D")
+AIR_CONTROL_X = 0.005
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." node_paths=PackedStringArray("body")]
+shape = SubResource("CapsuleShape2D_v66f3")
+script = ExtResource("1_3afht")
+body = NodePath("..")
+resource = ExtResource("2_7di5h")
+numbers_effect = ExtResource("4_ptq7o")
+base_health = 1000000
+rest_time = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.5000019, 1.9073486e-06)
+scale = Vector2(0.16406249, 0.328125)
+texture = ExtResource("1_ou5js")

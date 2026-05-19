@@ -1,0 +1,237 @@
+[gd_scene load_steps=15 format=3 uid="uid://b86g4cvoqya3p"]
+
+[ext_resource type="Script" uid="uid://xtuf00itl781" path="res://Scripts/Weapons/Cynics/S_Cynics.gd" id="1_soxxi"]
+[ext_resource type="Resource" uid="uid://cklftw55fe3w8" path="res://Ressources/Entities/PlayerStats.tres" id="2_4pynt"]
+[ext_resource type="Texture2D" uid="uid://bsp2qrgubmnak" path="res://Sprites/Weapons/Cynics/SP_WeaponCynics.png" id="2_soxxi"]
+[ext_resource type="Texture2D" uid="uid://dkdlfjsjcb6yt" path="res://Sprites/Widgets/Skills/Weapons/Cynics/SP_Weapon.png" id="3_ymitm"]
+[ext_resource type="Texture2D" uid="uid://b84c2imtyybhu" path="res://Sprites/Widgets/Skills/Weapons/Cynics/SP_WeaponUse.png" id="4_lq31d"]
+[ext_resource type="Texture2D" uid="uid://dfhfjtdlsbjec" path="res://Sprites/Weapons/Cynics/SP_CynicsAttackAim.png" id="6_ymitm"]
+
+[sub_resource type="Animation" id="Animation_ymitm"]
+resource_name = "Attack"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponAnimator/Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(180, 0, 180, 70), Rect2(360, 0, 180, 70), Rect2(540, 0, 180, 70), Rect2(720, 0, 180, 70), Rect2(900, 0, 180, 70)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WeaponAnimator/DamageArea/AttackCollision:disabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_soxxi"]
+resource_name = "Charge"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponAnimator/Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(1080, 0, 180, 70), Rect2(1260, 0, 180, 70), Rect2(1440, 0, 180, 70), Rect2(1620, 0, 180, 70), Rect2(1800, 0, 180, 70), Rect2(1980, 0, 180, 70), Rect2(2160, 0, 180, 70)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WeaponAnimator/DamageArea/AttackCollision:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:damage")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [15.0, 15.0, 15.0, 22.0, 30.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:knock_back_force")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [200.0, 200.0, 300.0, 360.0, 400.0]
+}
+
+[sub_resource type="Animation" id="Animation_xhoko"]
+resource_name = "Flip"
+
+[sub_resource type="Animation" id="Animation_tynbq"]
+resource_name = "Idle"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponAnimator/Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 180, 70)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WeaponAnimator/DamageArea/AttackCollision:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_lq31d"]
+resource_name = "Jump"
+
+[sub_resource type="Animation" id="Animation_4pynt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponAnimator/Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(1260, 0, 180, 70)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WeaponAnimator/DamageArea/AttackCollision:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:damage")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [15.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:knock_back_force")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [200.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2tcs6"]
+_data = {
+&"Attack": SubResource("Animation_ymitm"),
+&"Charge": SubResource("Animation_soxxi"),
+&"Flip": SubResource("Animation_xhoko"),
+&"Idle": SubResource("Animation_tynbq"),
+&"Jump": SubResource("Animation_lq31d"),
+&"RESET": SubResource("Animation_4pynt")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_soxxi"]
+radius = 25.0
+height = 116.0
+
+[node name="SC_Cynics" type="Node2D" node_paths=PackedStringArray("arrow_axe", "weapon_axe", "sprite_weapon", "animation_weapon", "attack_collision", "_timer")]
+script = ExtResource("1_soxxi")
+arrow_axe = NodePath("ArrowAxe")
+weapon_axe = NodePath("WeaponAnimator")
+sprite_weapon = NodePath("WeaponAnimator/Sprite2D")
+animation_weapon = NodePath("WeaponAnimator/AnimationPlayer")
+attack_collision = NodePath("WeaponAnimator/DamageArea/AttackCollision")
+resource = ExtResource("2_4pynt")
+_timer = NodePath("Timer")
+weapon_name = "Cynics"
+attack_icon = ExtResource("3_ymitm")
+attack_icon_use = ExtResource("4_lq31d")
+
+[node name="ArrowAxe" type="Node2D" parent="."]
+
+[node name="Arrow" type="Sprite2D" parent="ArrowAxe"]
+self_modulate = Color(1, 1, 1, 0.5882353)
+z_index = 2
+position = Vector2(27, 0)
+texture = ExtResource("6_ymitm")
+
+[node name="WeaponAnimator" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="WeaponAnimator"]
+z_index = 2
+position = Vector2(0, 2)
+texture = ExtResource("2_soxxi")
+region_enabled = true
+region_rect = Rect2(1260, 0, 180, 70)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WeaponAnimator"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_2tcs6")
+}
+autoplay = "Idle"
+
+[node name="DamageArea" type="Area2D" parent="WeaponAnimator"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="AttackCollision" type="CollisionShape2D" parent="WeaponAnimator/DamageArea"]
+position = Vector2(20, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_soxxi")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="WeaponAnimator/DamageArea" to="." method="_on_damage_area_body_entered"]

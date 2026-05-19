@@ -1,0 +1,387 @@
+[gd_scene load_steps=19 format=3 uid="uid://cnfnt6ri32g26"]
+
+[ext_resource type="Script" uid="uid://ciop8xkngf6tc" path="res://Scripts/Widgets/Menus/S_MainMenu.gd" id="1_menu"]
+[ext_resource type="FontFile" uid="uid://dwpurnif4vob1" path="res://Widgets/Fonts/Gothic Pixels.ttf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://hou7fyqybu57" path="res://Sprites/Widgets/Arts/SP_LogoPlaceHolder.png" id="3_50q78"]
+[ext_resource type="FontFile" uid="uid://bwhuueu02i81u" path="res://Widgets/Fonts/NotJamSlab14.ttf" id="3_s58if"]
+[ext_resource type="Texture2D" uid="uid://0tg7bopj67m8" path="res://Sprites/Inputs/Aim.png" id="5_snyk7"]
+[ext_resource type="Texture2D" uid="uid://cxj55xspar03x" path="res://Sprites/Inputs/Attack.png" id="6_kjtwc"]
+[ext_resource type="Texture2D" uid="uid://c7nt6aigbpv2r" path="res://Sprites/Inputs/Movement.png" id="7_sckf7"]
+[ext_resource type="Texture2D" uid="uid://boi0apkxw426b" path="res://Sprites/Inputs/Navigation.png" id="8_ov5iy"]
+[ext_resource type="Texture2D" uid="uid://bsqjir30xfkbd" path="res://Sprites/Inputs/SimpleInput.png" id="9_2xr4d"]
+[ext_resource type="Texture2D" uid="uid://cnh5vwivfhfaj" path="res://Sprites/Inputs/Pause.png" id="10_kjtwc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_normal"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pressed"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hover"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_disabled"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="Animation" id="Animation_RESET"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionOverlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TransitionOverlay:mouse_filter")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_fade_to_black"]
+resource_name = "fade_to_black"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionOverlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TransitionOverlay:mouse_filter")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.007843138)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_menu"]
+_data = {
+&"RESET": SubResource("Animation_RESET"),
+&"fade_to_black": SubResource("Animation_fade_to_black")
+}
+
+[node name="W_MainMenu" type="Control" node_paths=PackedStringArray("play_button", "options_button", "quit_button", "animation_player")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+play_button = NodePath("VBoxContainer/PlayButton")
+options_button = NodePath("VBoxContainer/OptionsButton")
+quit_button = NodePath("VBoxContainer/QuitButton")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 73.0
+offset_top = -126.999985
+offset_right = 960.0
+offset_bottom = 37.0
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+theme_override_colors/font_color = Color(0.7411765, 0.105882354, 0.09411765, 1)
+theme_override_colors/font_shadow_color = Color(0.18, 0.02, 0.06, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 60
+text = "LOVE    and    RETRY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpLogoPlaceHolder" type="Sprite2D" parent="Title"]
+modulate = Color(1, 0.5967622, 0.5647669, 1)
+position = Vector2(421.66663, 58.333344)
+scale = Vector2(6.6666665, 6.6666665)
+texture = ExtResource("3_50q78")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 269.99994
+offset_top = -12.0
+offset_right = 670.0
+offset_bottom = 238.0
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6, 0.101960786, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_s58if")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pressed")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "PLAY"
+flat = true
+
+[node name="OptionsButton" type="Button" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_colors/font_focus_color = Color(1, 0.2, 0.4, 1)
+theme_override_colors/font_pressed_color = Color(0.6, 0.1, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.2, 0.4, 1)
+theme_override_fonts/font = ExtResource("3_s58if")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pressed")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "OPTIONS"
+flat = true
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../PlayButton")
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6, 0.101960786, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_s58if")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pressed")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "QUIT GAME"
+flat = true
+
+[node name="TransitionOverlay" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_menu")
+}
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -362.0
+offset_top = -221.0
+offset_right = -327.0
+offset_bottom = -181.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Inputs" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 758.0
+offset_bottom = 144.0
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.98860127, 0.45320582, 0.39534226, 1)
+theme_override_colors/font_shadow_color = Color(0.18, 0.02, 0.06, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 60
+text = "Inputs"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Background2" type="ColorRect" parent="Control"]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 57.0
+offset_top = 42.0
+offset_right = 257.0
+offset_bottom = 192.0
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+color = Color(0.16470589, 0.08235294, 0.08235294, 0.8627451)
+
+[node name="Aim" type="Sprite2D" parent="Control/Background2"]
+position = Vector2(97, 80)
+scale = Vector2(0.44014084, 0.44014084)
+texture = ExtResource("5_snyk7")
+
+[node name="Background3" type="ColorRect" parent="Control"]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 186.0
+offset_top = 42.0
+offset_right = 386.0
+offset_bottom = 192.0
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+color = Color(0.16470589, 0.08235294, 0.08235294, 0.8627451)
+
+[node name="Aim" type="Sprite2D" parent="Control/Background3"]
+position = Vector2(112, 74)
+scale = Vector2(0.44014084, 0.44014084)
+texture = ExtResource("7_sckf7")
+
+[node name="Background4" type="ColorRect" parent="Control"]
+custom_minimum_size = Vector2(270, 150.88)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 101.0
+offset_top = 140.0
+offset_right = 371.0
+offset_bottom = 290.88004
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+color = Color(0.16470589, 0.08235294, 0.08235294, 0.8627451)
+
+[node name="Aim" type="Sprite2D" parent="Control/Background4"]
+position = Vector2(139, 74)
+scale = Vector2(0.44014084, 0.44014084)
+texture = ExtResource("9_2xr4d")
+
+[node name="Background5" type="ColorRect" parent="Control"]
+custom_minimum_size = Vector2(325, 150.88)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 86.0
+offset_top = 239.0
+offset_right = 411.0
+offset_bottom = 389.88
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+color = Color(0.16470589, 0.08235294, 0.08235294, 0.8627451)
+
+[node name="Aim" type="Sprite2D" parent="Control/Background5"]
+position = Vector2(167.33337, 74)
+scale = Vector2(0.44014084, 0.44014084)
+texture = ExtResource("6_kjtwc")
+
+[node name="Background6" type="ColorRect" parent="Control"]
+custom_minimum_size = Vector2(375, 150.88)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 68.0
+offset_top = 339.0
+offset_right = 443.0
+offset_bottom = 489.88
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+color = Color(0.16470589, 0.08235294, 0.08235294, 0.8627451)
+
+[node name="Aim" type="Sprite2D" parent="Control/Background6"]
+position = Vector2(197.33334, 74)
+scale = Vector2(0.44014084, 0.44014084)
+texture = ExtResource("8_ov5iy")
+
+[node name="Background7" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 112.00003
+offset_top = 437.0
+offset_right = 337.0
+offset_bottom = 483.66675
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+color = Color(0.16470589, 0.08235294, 0.08235294, 0.8627451)
+
+[node name="Aim" type="Sprite2D" parent="Control/Background7"]
+position = Vector2(124.00006, 23.999878)
+scale = Vector2(0.44014084, 0.44014084)
+texture = ExtResource("10_kjtwc")

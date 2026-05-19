@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://con3x4xjjoj4e"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_parent"]
+[ext_resource type="Script" uid="uid://bwhulpaen2g1t" path="res://Scripts/Items/Consumable/S_ItemHeal.gd" id="2_qsisp"]
+[ext_resource type="PackedScene" uid="uid://clrc27gnrhxit" path="res://Prefabs/Items/Loots/SC_LootHeal.tscn" id="3_ehvws"]
+[ext_resource type="Texture2D" uid="uid://divhq3t3jdxe0" path="res://Sprites/Items/Consomables/SP_HealPotionLittle.png" id="4_ehvws"]
+
+[node name="SC_ItemHealLittle" instance=ExtResource("1_parent")]
+
+[node name="Interact" parent="." index="1"]
+script = ExtResource("2_qsisp")
+heal_loot_scene = ExtResource("3_ehvws")
+heal_percentage = 25.0
+item_name = "Little Desire potion"
+item_description = "Heal 25% of your maximum life."
+value = 50
+item_type = 2
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+position = Vector2(0, -1)
+texture = ExtResource("4_ehvws")

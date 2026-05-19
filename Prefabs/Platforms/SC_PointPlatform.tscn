@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://ddi670oxa847f"]
+
+[ext_resource type="Texture2D" uid="uid://c01x1ppuxiavt" path="res://Sprites/Platforms/SP_PointPlatforms.png" id="1_apwnv"]
+[ext_resource type="Script" uid="uid://djhacwscarmx2" path="res://Scripts/Entities/S_HealthSystem.gd" id="1_pvqc4"]
+[ext_resource type="Resource" uid="uid://c0gkmpikslpqy" path="res://Ressources/Entities/MonstersStats.tres" id="2_obddv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pvqc4"]
+size = Vector2(13, 8)
+
+[node name="SC_PointPlatform" type="StaticBody2D" node_paths=PackedStringArray("body")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_pvqc4")
+body = NodePath(".")
+resource = ExtResource("2_obddv")
+base_health = 0
+rest_time = 0.0
+knockback_force = 0.0
+invincible = true
+is_static = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -2)
+shape = SubResource("RectangleShape2D_pvqc4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+light_mask = 8
+visibility_layer = 8
+z_index = -1
+texture = ExtResource("1_apwnv")

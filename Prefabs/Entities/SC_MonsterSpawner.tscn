@@ -1,0 +1,9 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmrae4nvaxbtp"]
+
+[ext_resource type="Script" uid="uid://0yry64yikh8w" path="res://Scripts/Entities/S_MonsterSpawner.gd" id="1_v6qj3"]
+[ext_resource type="PackedScene" uid="uid://bri37mvpbiil1" path="res://Prefabs/Entities/Flying/Nailer/SC_Nailer.tscn" id="2_7ow1w"]
+[ext_resource type="PackedScene" uid="uid://dj17ysye2gb1k" path="res://Prefabs/Entities/Gounded/Slacker/SC_Slacker.tscn" id="3_dvia6"]
+
+[node name="SC_MonsterSpawner" type="Node2D"]
+script = ExtResource("1_v6qj3")
+enemy_prefabs = Array[PackedScene]([ExtResource("2_7ow1w"), ExtResource("3_dvia6")])

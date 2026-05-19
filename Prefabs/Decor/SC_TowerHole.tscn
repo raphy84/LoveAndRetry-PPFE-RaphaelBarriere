@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxf2qtdveun73"]
+
+[ext_resource type="Texture2D" uid="uid://04q3g58fdy7f" path="res://Sprites/Decors/SP_HoleTower.png" id="1_wjvyc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_velm5"]
+size = Vector2(30, 30)
+
+[node name="S_TowerWall" type="StaticBody2D"]
+collision_layer = 50180
+collision_mask = 50180
+
+[node name="UnidirectionnellesPlatforms" type="Sprite2D" parent="."]
+visibility_layer = 2
+z_index = 1
+texture = ExtResource("1_wjvyc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_velm5")

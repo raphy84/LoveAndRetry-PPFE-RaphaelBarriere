@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_parent"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/XXXPlaceHolderItemsXXX/MetalShield.png" id="3_sprite"]
+
+[node name="SC_SoulShieldPlaceHolder" instance=ExtResource("1_parent")]
+
+[node name="Interact" parent="." index="1"]
+item_name = "Soul Shield"
+item_description = "A heavy iron shield. Boosts patience by +40 but reduces courage by 20."
+charisma = 0
+courage = 40
+desire = -20
+ego = 0
+luck = 0
+value = 85
+is_cursed = true
+item_type = 0
+cooldown = 0.0
+gravity = 900.0
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+texture = ExtResource("3_sprite")

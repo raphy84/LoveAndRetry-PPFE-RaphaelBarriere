@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bd4w7d1mf2c0w"]
+
+[ext_resource type="Script" path="res://Scripts/Weapons/S_NotWeapon.gd" id="1_rk585"]
+[ext_resource type="Texture2D" uid="uid://cfhavpxefl3yk" path="res://Sprites/Weapons/SP_NoWeapon.png" id="1_sk038"]
+[ext_resource type="Texture2D" uid="uid://dd88snkwla8ky" path="res://Sprites/Weapons/SP_ArrowDebug.png" id="3_q6yy6"]
+
+[node name="SC_NoWeapon" type="Node2D" node_paths=PackedStringArray("arrow_axe")]
+script = ExtResource("1_rk585")
+arrow_axe = NodePath("ArrowAxe")
+
+[node name="WeaponAnimator" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="WeaponAnimator"]
+z_index = 1
+position = Vector2(0, 2)
+texture = ExtResource("1_sk038")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WeaponAnimator"]
+root_node = NodePath("../..")
+
+[node name="ArrowAxe" type="Node2D" parent="."]
+
+[node name="Arrow" type="Sprite2D" parent="ArrowAxe"]
+position = Vector2(29, 0)
+rotation = -1.5707964
+texture = ExtResource("3_q6yy6")

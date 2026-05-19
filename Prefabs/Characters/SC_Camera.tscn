@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://dpicp407rioyf"]
+
+[ext_resource type="Script" uid="uid://dnf2pk5kbls5p" path="res://Scripts/Player/S_Camera.gd" id="1_kay7b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kay7b"]
+size = Vector2(594, 21)
+
+[node name="Camera2D" type="Camera2D" node_paths=PackedStringArray("camera_1", "camera_2")]
+zoom = Vector2(2.1, 2.1)
+script = ExtResource("1_kay7b")
+vertical_offset = 0.0
+damage = 1000.0
+camera_1 = NodePath(".")
+camera_2 = NodePath("ZoomCamera")
+fall_repulsion_force = 300.0
+fall_camera_drop = 450.0
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, 202)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -64.5)
+shape = SubResource("RectangleShape2D_kay7b")
+
+[node name="ZoomCamera" type="Camera2D" parent="."]
+zoom = Vector2(2.1, 2.1)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

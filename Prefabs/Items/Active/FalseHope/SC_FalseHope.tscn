@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://cfccchbu63ax6"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_parent"]
+[ext_resource type="Script" uid="uid://c35ni3l0cwag5" path="res://Scripts/Items/Active/S_FalseHope.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://d1cxc2amqbpto" path="res://Prefabs/Items/Active/FalseHope/SC_FalseHope_Arrow.tscn" id="3_projectile"]
+[ext_resource type="Texture2D" uid="uid://cakmg1n7owade" path="res://Sprites/Items/XXXPlaceHolderItemsXXX/staff22.png" id="4_d5ytj"]
+
+[node name="SC_FalseHope" instance=ExtResource("1_parent")]
+
+[node name="Interact" parent="." index="1"]
+gravity = 900.0
+script = ExtResource("2_script")
+projectile_scene = ExtResource("3_projectile")
+item_name = "False Hope"
+item_description = "Fires a piercing horizontal sword that travels in a straight line, passing through one-way platforms and enemies, only stopping when hitting a solid wall."
+courage = 10
+desire = 10
+ego = 10
+value = 125
+item_type = 1
+cooldown = 7.0
+gravity = 900.0
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+texture = ExtResource("4_d5ytj")

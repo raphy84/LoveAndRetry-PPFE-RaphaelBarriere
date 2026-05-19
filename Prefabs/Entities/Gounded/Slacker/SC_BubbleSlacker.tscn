@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3 uid="uid://4tnslurjf08j"]
+
+[ext_resource type="Script" uid="uid://ffju3ei0ud3u" path="res://Scripts/Effects/Projectile/S_Bubble.gd" id="1_1syek"]
+[ext_resource type="Resource" uid="uid://c0gkmpikslpqy" path="res://Ressources/Entities/MonstersStats.tres" id="2_nvond"]
+[ext_resource type="Texture2D" uid="uid://bev12784dajqe" path="res://Sprites/Ennemy/Slacker/SP_Bubble.png" id="3_nvond"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1syek"]
+radius = 5.0990195
+
+[sub_resource type="Animation" id="Animation_nvond"]
+resource_name = "Idle"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ukwqm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.3, 0.3)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_subny"]
+_data = {
+&"Idle": SubResource("Animation_nvond"),
+&"RESET": SubResource("Animation_ukwqm")
+}
+
+[node name="SC_BubbleSlacker" type="Area2D" node_paths=PackedStringArray("Self")]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_1syek")
+Self = NodePath(".")
+resource = ExtResource("2_nvond")
+damage = 10.0
+knock_back = 0.0
+forward_speed = 100.0
+lateral_speed = 7.0
+lateral_amount = 50.0
+lifetime = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1syek")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(-2.3841858e-07, -5.9604645e-08)
+texture = ExtResource("3_nvond")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_subny")
+}
+autoplay = "Idle"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

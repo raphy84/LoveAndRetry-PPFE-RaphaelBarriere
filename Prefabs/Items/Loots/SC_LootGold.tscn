@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://dtd33i24hanas"]
+
+[ext_resource type="Script" uid="uid://tpwt4cw2tf0m" path="res://Scripts/Items/Loots/S_LootGold.gd" id="1_gold"]
+[ext_resource type="Resource" uid="uid://cklftw55fe3w8" path="res://Ressources/Entities/PlayerStats.tres" id="2_ohx54"]
+[ext_resource type="Texture2D" uid="uid://biybyateysnup" path="res://Sprites/Items/Loots/SP_Gold.png" id="3_5oylr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 5.0990195
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 731.00616
+
+[node name="SC_LootGold" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_gold")
+stats = ExtResource("2_ohx54")
+
+[node name="PickupArea" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
+shape = SubResource("CircleShape2D_pickup")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 4
+position = Vector2(1.4210855e-14, 4.7683716e-07)
+texture = ExtResource("3_5oylr")

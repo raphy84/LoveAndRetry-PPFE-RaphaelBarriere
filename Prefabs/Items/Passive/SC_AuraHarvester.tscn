@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://rm1lkitm21hc"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_parent"]
+[ext_resource type="Script" uid="uid://beio3a3j15msc" path="res://Scripts/Items/Passive/S_AuraHarvester.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://dqej8a0i0es68" path="res://Sprites/Items/XXXPlaceHolderItemsXXX/DiscoBall.png" id="3_sprite"]
+
+[node name="SC_AuraHarvester" instance=ExtResource("1_parent")]
+
+[node name="Interact" parent="." index="1"]
+gravity = 900.0
+script = ExtResource("2_script")
+item_name = "Aura Harvester"
+item_description = "Striking an enemy grants +15 Charisma for 3 seconds. The effect stacks and resets the duration on subsequent hits, but all bonus Charisma is lost when the timer expires."
+charisma = -70
+courage = 30
+value = 115
+gravity = 900.0
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+texture = ExtResource("3_sprite")

@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2onjbrb32llw"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_8dwd1"]
+[ext_resource type="Script" uid="uid://dwvisi8vgaute" path="res://Scripts/Items/Active/S_ItemBouncyTalk.gd" id="2_a8aeo"]
+[ext_resource type="Texture2D" uid="uid://ldvw2gc5pe1f" path="res://Sprites/Items/XXXPlaceHolderItemsXXX/GreenBalls.png" id="3_dvqq7"]
+
+[node name="SC_ItemBouncyTalk" instance=ExtResource("1_8dwd1")]
+
+[node name="Interact" parent="." index="1"]
+gravity = 900.0
+script = ExtResource("2_a8aeo")
+propulsion_power = 500
+item_name = "bouncy talk"
+item_description = "A bouncy boot that, when activated, propels the player in the intended direction."
+charisma = 15
+courage = 10
+value = 150
+item_type = 1
+cooldown = 6.0
+gravity = 900.0
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+texture = ExtResource("3_dvqq7")

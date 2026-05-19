@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://d1hcs6q8qcfv"]
+
+[ext_resource type="Texture2D" uid="uid://bd4qgun1w3xpp" path="res://icon.svg" id="1_vsyjl"]
+[ext_resource type="Script" uid="uid://bp6qj3pkrra0" path="res://Scripts/Traps/S_PikeBall.gd" id="1_wraap"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cjm40"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wraap"]
+size = Vector2(18, 18)
+
+[node name="PikeBall" type="Area2D"]
+script = ExtResource("1_wraap")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_cjm40")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-1.4901161e-08, 7.450581e-09)
+scale = Vector2(0.15820313, 0.15820311)
+texture = ExtResource("1_vsyjl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_wraap")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

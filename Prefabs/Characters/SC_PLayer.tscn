@@ -1,0 +1,2886 @@
+[gd_scene load_steps=104 format=3 uid="uid://cfdisax4ysq2n"]
+
+[ext_resource type="Texture2D" uid="uid://bn3xs2s47b03o" path="res://Sprites/Player/SP_AimantDebug.png" id="1_citpw"]
+[ext_resource type="Script" uid="uid://x8ekp4pi4bwu" path="res://Scripts/Player/S_Player_Controller.gd" id="1_gwyko"]
+[ext_resource type="Script" uid="uid://2ouekppp3dof" path="res://Scripts/Entities/S_HealthSystem.gd" id="1_y1gd4"]
+[ext_resource type="Script" uid="uid://d2gnijfnvk7rj" path="res://Scripts/Player/S_Player_Animator.gd" id="2_3ppbq"]
+[ext_resource type="Resource" uid="uid://cklftw55fe3w8" path="res://Ressources/Entities/PlayerStats.tres" id="3_76t66"]
+[ext_resource type="Script" uid="uid://byw5d3kd4pxg4" path="res://Scripts/Player/S_Interact_Manager.gd" id="5_832ll"]
+[ext_resource type="Texture2D" uid="uid://cly25ocw7ojb4" path="res://Sprites/Widgets/Inventory/SP_InventorySelectFrame.png" id="5_qxl0r"]
+[ext_resource type="PackedScene" uid="uid://bbnkee3j128ge" path="res://Widgets/HUD/InGame/W_NumbersEffect.tscn" id="7_d7ymq"]
+[ext_resource type="Texture2D" uid="uid://kqcjf4yfiyme" path="res://Sprites/Widgets/Inventory/SP_WidgetBackGround.png" id="9_8ltfu"]
+[ext_resource type="Script" uid="uid://b55nb725m2tu" path="res://Scripts/Widgets/HUD/S_ItemInfo.gd" id="10_ubwip"]
+[ext_resource type="Script" uid="uid://u6aq88ptl4ev" path="res://Scripts/Player/S_Inventory_Manager.gd" id="10_x33xg"]
+[ext_resource type="Script" uid="uid://cds1grcd736hq" path="res://Scripts/Widgets/HUD/S_HeathBar.gd" id="11_l21nu"]
+[ext_resource type="Texture2D" uid="uid://bbbbn8jr38a3i" path="res://Sprites/Widgets/Health/SP_PVLost.png" id="11_y0m7x"]
+[ext_resource type="FontFile" uid="uid://dwpurnif4vob1" path="res://Widgets/Fonts/Gothic Pixels.ttf" id="14_7kio5"]
+[ext_resource type="FontFile" uid="uid://bwhuueu02i81u" path="res://Widgets/Fonts/NotJamSlab14.ttf" id="14_fye2b"]
+[ext_resource type="Script" uid="uid://belem64mejbt2" path="res://Scripts/Widgets/HUD/S_GoldDisplay.gd" id="14_gold"]
+[ext_resource type="Texture2D" uid="uid://c4c0mgtosif2r" path="res://Sprites/Widgets/Stats/SP_Strength.png" id="17_alhwj"]
+[ext_resource type="Script" uid="uid://cco1ymopwgpu8" path="res://Scripts/Widgets/HUD/S_StatsDisplay.gd" id="17_y0m7x"]
+[ext_resource type="Texture2D" uid="uid://bcl72utgkmnxy" path="res://Sprites/Widgets/Stats/SP_Time.png" id="19_y0m7x"]
+[ext_resource type="Texture2D" uid="uid://baufgp3g2rqri" path="res://Sprites/Widgets/Stats/SP_Speed.png" id="20_kopwk"]
+[ext_resource type="Texture2D" uid="uid://utsagy7i4xh7" path="res://Sprites/Inputs/Keyboard/keyboard_e.png" id="20_q0fps"]
+[ext_resource type="Texture2D" uid="uid://dch3pq4k0pifd" path="res://Sprites/Widgets/Stats/SP_Health.png" id="21_bmdo3"]
+[ext_resource type="Texture2D" uid="uid://24wvntqd4c1a" path="res://Sprites/Widgets/Stats/SP_Luck.png" id="22_3tivv"]
+[ext_resource type="Script" uid="uid://cu8r3lwhtxhtj" path="res://Scripts/Widgets/HUD/S_JumpDisplay.gd" id="23_8ltfu"]
+[ext_resource type="Texture2D" uid="uid://b2fxoy4a0lldp" path="res://Sprites/Widgets/Skills/Jump/SP_Jump.png" id="23_bmdo3"]
+[ext_resource type="Texture2D" uid="uid://bhq8xrkn6msns" path="res://Sprites/Widgets/Health/SP_PVEmpty.png" id="23_kopwk"]
+[ext_resource type="Texture2D" uid="uid://ct3tljs401mha" path="res://Sprites/Widgets/Skills/Jump/SP_JumpUse.png" id="24_3tivv"]
+[ext_resource type="Texture2D" uid="uid://c2o7ss6uqs8w0" path="res://Sprites/Widgets/Health/SP_PVFull.png" id="24_bmdo3"]
+[ext_resource type="Script" uid="uid://cry2dx7tgip11" path="res://Scripts/Widgets/HUD/S_WeaponDisplay.gd" id="26_7rx8s"]
+[ext_resource type="Texture2D" uid="uid://cofq010nuwsmh" path="res://Sprites/Widgets/Inventory/SP_InventoryFrame.png" id="27_7rx8s"]
+[ext_resource type="Script" uid="uid://0ftaopcdiw2f" path="res://Scripts/Player/S_Activable_Item.gd" id="29_e02hf"]
+[ext_resource type="Script" uid="uid://drp7j3v8jhdng" path="res://Scripts/Widgets/Input/S_InputPromptSwapper.gd" id="31_ex7bp"]
+[ext_resource type="Texture2D" uid="uid://b7oxgd3trjkn7" path="res://Sprites/Inputs/Keyboard/keyboard_space.png" id="31_qmvtd"]
+[ext_resource type="Texture2D" uid="uid://b10grranus087" path="res://Sprites/Inputs/Keyboard/keyboard_a.png" id="32_2q06w"]
+[ext_resource type="Texture2D" uid="uid://dmnq5o8i8u5fv" path="res://Sprites/Inputs/Controller/xbox_button_a.png" id="33_6m4hh"]
+[ext_resource type="Texture2D" uid="uid://1rn476vxxjk4" path="res://Sprites/Inputs/Controller/xbox_lt.png" id="33_sdjp6"]
+[ext_resource type="Texture2D" uid="uid://b1s0en3et6h7v" path="res://Sprites/Inputs/Keyboard/keyboard_f.png" id="34_6m4hh"]
+[ext_resource type="Texture2D" uid="uid://dfenpffsakdvl" path="res://Sprites/Inputs/Keyboard/mouse_right_outline.png" id="34_8ostq"]
+[ext_resource type="Texture2D" uid="uid://ds6dlk0p1tupg" path="res://Sprites/Inputs/Controller/xbox_rt.png" id="34_jf12j"]
+[ext_resource type="Texture2D" uid="uid://j1v15assx633" path="res://Sprites/Inputs/Controller/xbox_lb.png" id="34_o37ra"]
+[ext_resource type="Texture2D" uid="uid://cud21c51fqlb1" path="res://Sprites/Inputs/Keyboard/mouse_left_outline.png" id="35_6jusc"]
+[ext_resource type="Texture2D" uid="uid://bh11m5a2h6a6m" path="res://Sprites/Inputs/Controller/xbox_button_y.png" id="35_6m4hh"]
+[ext_resource type="Texture2D" uid="uid://dg4kni2ehmlxy" path="res://Sprites/Inputs/Controller/xbox_rb.png" id="35_7ipwg"]
+[ext_resource type="Texture2D" uid="uid://oicmaq3vwdrv" path="res://Sprites/Inputs/Controller/xbox_button_x.png" id="35_grnuk"]
+[ext_resource type="Texture2D" uid="uid://bydbiqxs5dtn1" path="res://Sprites/Inputs/Keyboard/keyboard_z.png" id="36_qmvtd"]
+[ext_resource type="Texture2D" uid="uid://c0pf1i6g4i7rh" path="res://Sprites/Inputs/Keyboard/keyboard_shift.png" id="38_f0uqo"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gwyko"]
+radius = 5.0
+height = 26.0
+
+[sub_resource type="Animation" id="Animation_82fep"]
+resource_name = "HorizontalAerialMov"
+
+[sub_resource type="Animation" id="Animation_gpigx"]
+resource_name = "Idle"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 84, 84)]
+}
+
+[sub_resource type="Animation" id="Animation_3ppbq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 84, 84)]
+}
+
+[sub_resource type="Animation" id="Animation_nhf0q"]
+resource_name = "Shift"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(84, 0, 84, 84), Rect2(84, 0, 84, 84)]
+}
+
+[sub_resource type="Animation" id="Animation_2xmsy"]
+resource_name = "VerticalAerialMov"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(588, 0, 84, 84)]
+}
+
+[sub_resource type="Animation" id="Animation_gwyko"]
+resource_name = "Walk"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.20000002, 0.3, 0.39999998, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(252, 0, 84, 84), Rect2(336, 0, 84, 84), Rect2(420, 0, 84, 84), Rect2(504, 0, 84, 84), Rect2(84, 0, 84, 84), Rect2(168, 0, 84, 84)]
+}
+
+[sub_resource type="Animation" id="Animation_04c6v"]
+resource_name = "WallJump"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(672, 0, 84, 84)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_msh0h"]
+_data = {
+&"HorizontalAerialMov": SubResource("Animation_82fep"),
+&"Idle": SubResource("Animation_gpigx"),
+&"RESET": SubResource("Animation_3ppbq"),
+&"Shift": SubResource("Animation_nhf0q"),
+&"VerticalAerialMov": SubResource("Animation_2xmsy"),
+&"Walk": SubResource("Animation_gwyko"),
+&"WallJump": SubResource("Animation_04c6v")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vrfht"]
+radius = 24.020824
+
+[sub_resource type="Animation" id="Animation_grdto"]
+resource_name = "CanPress"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ItemButton:self_modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.39215687), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cv7fa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ItemButton:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.39215687)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cv7fa"]
+_data = {
+&"CanPress": SubResource("Animation_grdto"),
+&"RESET": SubResource("Animation_cv7fa")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_2q06w"]
+font = ExtResource("14_fye2b")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_vioht"]
+font = ExtResource("14_fye2b")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_6m4hh"]
+font = ExtResource("14_fye2b")
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_ex7bp"]
+font = ExtResource("14_fye2b")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_q0fps"]
+font = ExtResource("14_7kio5")
+font_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lkq86"]
+font = ExtResource("14_7kio5")
+font_size = 39
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_2q06w"]
+resource_name = "CanBy"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.5411765, 0.44705883, 0, 1), Color(0.79414225, 0.6600895, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:scale")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.9, 0.9)]
+}
+
+[sub_resource type="Animation" id="Animation_ex7bp"]
+resource_name = "CantBye"
+
+[sub_resource type="Animation" id="Animation_6m4hh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.5411765, 0.44705883, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_grnuk"]
+_data = {
+&"CanBye": SubResource("Animation_2q06w"),
+&"CantBye": SubResource("Animation_ex7bp"),
+&"RESET": SubResource("Animation_6m4hh")
+}
+
+[sub_resource type="Animation" id="Animation_lkq86"]
+resource_name = "Idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_grnuk"]
+resource_name = "OpenWidget"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -175)]
+}
+
+[sub_resource type="Animation" id="Animation_q0fps"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ckxhd"]
+_data = {
+&"Idle": SubResource("Animation_lkq86"),
+&"OpenWidget": SubResource("Animation_grnuk"),
+&"RESET": SubResource("Animation_q0fps")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_grnuk"]
+font = ExtResource("14_fye2b")
+font_size = 22
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mxcnt"]
+font = ExtResource("14_7kio5")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_gold"]
+font = ExtResource("14_fye2b")
+font_size = 39
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7kio5"]
+font = ExtResource("14_fye2b")
+font_size = 39
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_fye2b"]
+resource_name = "CanBye"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/GoldLogo:label_settings:font_size")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [50, 39]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/Label:label_settings:font_size")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [50, 39]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/GoldLogo:self_modulate")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.69411767, 0.654902, 0, 1), Color(0.5372549, 0.49411765, 0.22352941, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/Label:self_modulate")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.69411767, 0.654902, 0, 1), Color(0.6392157, 0.5921569, 0.33333334, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_alhwj"]
+resource_name = "Idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/GoldLogo:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [39]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/Label:label_settings:font_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [39]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/Label:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.6392157, 0.5921569, 0.33333334, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/GoldLogo:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.5372365, 0.495874, 0.22311726, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xja71"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/GoldLogo:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [39]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/Label:label_settings:font_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [39]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/GoldLogo:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.6745098, 0.19607843, 0.19607843, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Parent/MainBackGround/GoldDisplay/HBoxContainer/Label:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.6392157, 0.33333334, 0.33333334, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xja71"]
+_data = {
+&"CanBye": SubResource("Animation_fye2b"),
+&"Idle": SubResource("Animation_alhwj"),
+&"RESET": SubResource("Animation_xja71")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_docxm"]
+font = ExtResource("14_fye2b")
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_8ltfu"]
+font = ExtResource("14_fye2b")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_7rx8s"]
+font = ExtResource("14_fye2b")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_x33xg"]
+font = ExtResource("14_fye2b")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_ubwip"]
+font = ExtResource("14_fye2b")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_bmdo3"]
+font = ExtResource("14_fye2b")
+font_size = 9
+
+[sub_resource type="Animation" id="Animation_bmdo3"]
+resource_name = "Activate"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Jump:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [ExtResource("24_3tivv")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.2, 2.2), Vector2(2, 2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("JumpName:self_modulate")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.5372549, 0.49411765, 0.22352941, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3tivv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Jump:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [ExtResource("23_bmdo3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("JumpName:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.6745098, 0.19607843, 0.19607843, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8ltfu"]
+resource_name = "Unlock"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Jump:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [ExtResource("23_bmdo3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("JumpName:self_modulate")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.6745098, 0.19607843, 0.19607843, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.2, 2.2), Vector2(2, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8ltfu"]
+_data = {
+&"Activate": SubResource("Animation_bmdo3"),
+&"RESET": SubResource("Animation_3tivv"),
+&"Unlock": SubResource("Animation_8ltfu")
+}
+
+[sub_resource type="Animation" id="Animation_ubwip"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponName:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.6745098, 0.19607843, 0.19607843, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_x33xg"]
+resource_name = "ReloadAttack"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponName:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.6745098, 0.19607843, 0.19607843, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.2, 2.2), Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_7rx8s"]
+resource_name = "UseAttack"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.2, 2.2), Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WeaponName:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.5372549, 0.49411765, 0.22352941, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e02hf"]
+_data = {
+&"RESET": SubResource("Animation_ubwip"),
+&"ReloadAttack": SubResource("Animation_x33xg"),
+&"UseAttack": SubResource("Animation_7rx8s")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_ckxhd"]
+font = ExtResource("14_fye2b")
+font_size = 9
+
+[sub_resource type="LabelSettings" id="LabelSettings_sdjp6"]
+font = ExtResource("14_7kio5")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_e02hf"]
+font = ExtResource("14_fye2b")
+font_size = 31
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xkjro"]
+font = ExtResource("14_fye2b")
+font_size = 23
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_vioht"]
+resource_name = "Idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_e02hf"]
+resource_name = "OpenClose"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 174), Vector2(0, 600)]
+}
+
+[sub_resource type="Animation" id="Animation_xkjro"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 174)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vioht"]
+_data = {
+&"Idle": SubResource("Animation_vioht"),
+&"OpenClose": SubResource("Animation_e02hf"),
+&"RESET": SubResource("Animation_xkjro")
+}
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_sytem")]
+collision_mask = 3073
+script = ExtResource("1_gwyko")
+health_sytem = NodePath("HealthSytem")
+player_resource = ExtResource("3_76t66")
+DOWN_HOP_FORCE = 75.0
+AIR_ACCELERATION = 600.0
+PERCENT_DAMAGE_BOUNCE = 0.1
+IMPACT_THRESHOLD = 200.0
+BUMP_STATE_DURATION = 1.0
+WALL_KICKOFF_FORCE = 150.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_gwyko")
+
+[node name="PlayerAnimator" type="Node2D" parent="." node_paths=PackedStringArray("player_controller", "animation_player", "sprite")]
+script = ExtResource("2_3ppbq")
+player_controller = NodePath("..")
+animation_player = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerAnimator"]
+visibility_layer = 4
+position = Vector2(1, -8)
+texture = ExtResource("1_citpw")
+region_enabled = true
+region_rect = Rect2(0, 0, 84, 84)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerAnimator"]
+root_node = NodePath("../Sprite2D")
+libraries = {
+&"": SubResource("AnimationLibrary_msh0h")
+}
+autoplay = "Idle"
+
+[node name="InteractManager" type="Node2D" parent="." node_paths=PackedStringArray("player", "interact_area", "interact_visual", "item_info_widget")]
+script = ExtResource("5_832ll")
+player = NodePath("..")
+interact_area = NodePath("Area2D")
+interact_visual = NodePath("TargetInteract")
+numbers_effect = ExtResource("7_d7ymq")
+item_info_widget = NodePath("../CanvasLayer/Parent/ItemBackGround")
+
+[node name="Area2D" type="Area2D" parent="InteractManager"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractManager/Area2D"]
+shape = SubResource("CircleShape2D_vrfht")
+
+[node name="TargetInteract" type="Sprite2D" parent="InteractManager"]
+visible = false
+z_index = 10
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_qxl0r")
+
+[node name="ItemButton" type="TextureRect" parent="InteractManager/TargetInteract" node_paths=PackedStringArray("target_node")]
+self_modulate = Color(1, 1, 1, 0.39215687)
+z_as_relative = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.666669
+offset_top = -18.666666
+offset_right = -0.6666689
+offset_bottom = -8.666669
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("35_grnuk")
+expand_mode = 1
+script = ExtResource("31_ex7bp")
+keyboard_texture = ExtResource("20_q0fps")
+gamepad_texture = ExtResource("35_grnuk")
+target_node = NodePath(".")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InteractManager/TargetInteract"]
+libraries = {
+&"": SubResource("AnimationLibrary_cv7fa")
+}
+autoplay = "CanPress"
+
+[node name="HealthSytem" type="Node2D" parent="." node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("1_y1gd4")
+body = NodePath("..")
+resource = ExtResource("3_76t66")
+numbers_effect = ExtResource("7_d7ymq")
+sprite = NodePath("../PlayerAnimator/Sprite2D")
+base_health = 100
+rest_time = 0.4
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+follow_viewport_scale = 1.505
+
+[node name="Parent" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="ItemBackGround" type="TextureRect" parent="CanvasLayer/Parent" node_paths=PackedStringArray("item_info_anim", "item_name_label", "item_description_label", "item_type_label", "item_visual", "stat_labels", "stat_icons", "stat_groups", "action_label", "action_label_frame", "gold_value_label", "gold_logo")]
+self_modulate = Color(1, 1, 1, 0.9019608)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 174.0
+grow_horizontal = 2
+texture = ExtResource("9_8ltfu")
+script = ExtResource("10_ubwip")
+item_info_anim = NodePath("ItemWidgetAnimator")
+item_name_label = NodePath("DescriptionItem/TitleFrame/HBoxContainer/Title")
+item_description_label = NodePath("DescriptionItem/Description")
+item_type_label = NodePath("DescriptionItem/TitleFrame/HBoxContainer/Type")
+item_visual = NodePath("FramePicture/ItemVisual")
+stat_labels = [NodePath("StatsContainer/StatGoupe/Statistic"), NodePath("StatsContainer/StatGoupe2/Statistic"), NodePath("StatsContainer/StatGoupe3/Statistic"), NodePath("StatsContainer/StatGoupe4/Statistic"), NodePath("StatsContainer/StatGoupe5/Statistic")]
+stat_icons = [NodePath("StatsContainer/StatGoupe/StatVisual"), NodePath("StatsContainer/StatGoupe2/StatVisual"), NodePath("StatsContainer/StatGoupe3/StatVisual"), NodePath("StatsContainer/StatGoupe4/StatVisual"), NodePath("StatsContainer/StatGoupe5/StatVisual")]
+stat_groups = [NodePath("StatsContainer/StatGoupe"), NodePath("StatsContainer/StatGoupe2"), NodePath("StatsContainer/StatGoupe3"), NodePath("StatsContainer/StatGoupe4"), NodePath("StatsContainer/StatGoupe5")]
+action_label = NodePath("BuyItemButton/LabelBuy")
+action_label_frame = NodePath("BuyItemButton")
+gold_value_label = NodePath("GoldDisplay/HBoxContainer/Label")
+gold_logo = NodePath("GoldDisplay/HBoxContainer/GoldLogo")
+
+[node name="FramePicture" type="TextureRect" parent="CanvasLayer/Parent/ItemBackGround"]
+self_modulate = Color(0.5372549, 0.49411765, 0.22352941, 1)
+layout_mode = 0
+offset_left = 36.0
+offset_top = 20.0
+offset_right = 48.0
+offset_bottom = 32.0
+scale = Vector2(8, 8)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/ItemBackGround/FramePicture"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="StatsContainer" type="GridContainer" parent="CanvasLayer/Parent/ItemBackGround"]
+layout_mode = 0
+offset_left = 772.0
+offset_top = 20.0
+offset_right = 985.0
+offset_bottom = 136.0
+columns = 2
+
+[node name="StatGoupe" type="HBoxContainer" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer/StatGoupe"]
+layout_mode = 2
+texture = ExtResource("17_alhwj")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer/StatGoupe"]
+layout_mode = 2
+text = "+20"
+label_settings = SubResource("LabelSettings_2q06w")
+
+[node name="StatGoupe2" type="HBoxContainer" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer/StatGoupe2"]
+layout_mode = 2
+texture = ExtResource("19_y0m7x")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer/StatGoupe2"]
+layout_mode = 2
+text = "+20"
+label_settings = SubResource("LabelSettings_2q06w")
+
+[node name="StatGoupe3" type="HBoxContainer" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer/StatGoupe3"]
+layout_mode = 2
+texture = ExtResource("20_kopwk")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer/StatGoupe3"]
+layout_mode = 2
+text = "+20"
+label_settings = SubResource("LabelSettings_2q06w")
+
+[node name="StatGoupe4" type="HBoxContainer" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer/StatGoupe4"]
+layout_mode = 2
+texture = ExtResource("21_bmdo3")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer/StatGoupe4"]
+layout_mode = 2
+text = "+20"
+label_settings = SubResource("LabelSettings_2q06w")
+
+[node name="StatGoupe5" type="HBoxContainer" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer/StatGoupe5"]
+layout_mode = 2
+texture = ExtResource("22_3tivv")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/ItemBackGround/StatsContainer/StatGoupe5"]
+layout_mode = 2
+text = "+20"
+label_settings = SubResource("LabelSettings_2q06w")
+
+[node name="DescriptionItem" type="VBoxContainer" parent="CanvasLayer/Parent/ItemBackGround"]
+clip_contents = true
+layout_mode = 1
+offset_left = 147.0
+offset_top = 20.0
+offset_right = 747.0
+offset_bottom = 159.0
+
+[node name="TitleFrame" type="TextureRect" parent="CanvasLayer/Parent/ItemBackGround/DescriptionItem"]
+self_modulate = Color(0.5372549, 0.49411765, 0.22352941, 1)
+custom_minimum_size = Vector2(600, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Parent/ItemBackGround/DescriptionItem/TitleFrame"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 593.0
+offset_bottom = 48.0
+
+[node name="Title" type="Label" parent="CanvasLayer/Parent/ItemBackGround/DescriptionItem/TitleFrame/HBoxContainer"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+text = "ITEM NAME"
+label_settings = SubResource("LabelSettings_vioht")
+uppercase = true
+
+[node name="Type" type="Label" parent="CanvasLayer/Parent/ItemBackGround/DescriptionItem/TitleFrame/HBoxContainer"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+text = "ACTIF"
+label_settings = SubResource("LabelSettings_6m4hh")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Description" type="Label" parent="CanvasLayer/Parent/ItemBackGround/DescriptionItem"]
+self_modulate = Color(0.77594763, 0.7269336, 0.45663267, 1)
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Voici une superbe description digne de se nom.
+"
+label_settings = SubResource("LabelSettings_ex7bp")
+autowrap_mode = 2
+
+[node name="GoldDisplay" type="Control" parent="CanvasLayer/Parent/ItemBackGround"]
+modulate = Color(0.5411765, 0.44705883, 0, 1)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 73.99999
+offset_top = -24.999939
+offset_right = 112.74999
+offset_bottom = 8.3333435
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Parent/ItemBackGround/GoldDisplay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.625
+offset_top = -15.33337
+offset_right = 18.625
+offset_bottom = 15.333355
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Parent/ItemBackGround/GoldDisplay/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "50"
+label_settings = SubResource("LabelSettings_q0fps")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="GoldLogo" type="Label" parent="CanvasLayer/Parent/ItemBackGround/GoldDisplay/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "g"
+label_settings = SubResource("LabelSettings_lkq86")
+horizontal_alignment = 1
+
+[node name="ItemGoldAnimator" type="AnimationPlayer" parent="CanvasLayer/Parent/ItemBackGround/GoldDisplay"]
+root_node = NodePath("../HBoxContainer")
+libraries = {
+&"": SubResource("AnimationLibrary_grnuk")
+}
+autoplay = "CanBye"
+
+[node name="ItemWidgetAnimator" type="AnimationPlayer" parent="CanvasLayer/Parent/ItemBackGround"]
+libraries = {
+&"": SubResource("AnimationLibrary_ckxhd")
+}
+autoplay = "Idle"
+
+[node name="BuyItemButton" type="TextureRect" parent="CanvasLayer/Parent/ItemBackGround" node_paths=PackedStringArray("target_node")]
+self_modulate = Color(0.79607844, 0.65882355, 0, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 0
+offset_left = 1024.0
+offset_top = 134.0
+offset_right = 1054.0
+offset_bottom = 164.0
+size_flags_horizontal = 2
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+script = ExtResource("31_ex7bp")
+keyboard_texture = ExtResource("20_q0fps")
+gamepad_texture = ExtResource("35_grnuk")
+target_node = NodePath(".")
+
+[node name="LabelBuy" type="Label" parent="CanvasLayer/Parent/ItemBackGround/BuyItemButton"]
+self_modulate = Color(0.79607844, 0.65882355, 0, 1)
+layout_mode = 0
+offset_left = 36.0
+offset_top = -1.0
+offset_right = 109.0
+offset_bottom = 31.0
+size_flags_vertical = 8
+text = "TAKE"
+label_settings = SubResource("LabelSettings_grnuk")
+vertical_alignment = 1
+uppercase = true
+
+[node name="MainBackGround" type="TextureRect" parent="CanvasLayer/Parent"]
+self_modulate = Color(1, 1, 1, 0.9019608)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -113.0
+offset_right = 2.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("9_8ltfu")
+
+[node name="HeathBarLost" type="TextureProgressBar" parent="CanvasLayer/Parent/MainBackGround" node_paths=PackedStringArray("HealthSysteme", "Self", "SelfLost", "text_num_health")]
+custom_minimum_size = Vector2(5.5, 0)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -127.0
+offset_right = 67.5
+offset_bottom = -102.33331
+grow_vertical = 0
+scale = Vector2(4, 4)
+mouse_filter = 2
+mouse_behavior_recursive = 1
+value = 100.0
+allow_greater = true
+fill_mode = 3
+texture_under = ExtResource("23_kopwk")
+texture_progress = ExtResource("11_y0m7x")
+script = ExtResource("11_l21nu")
+HealthSysteme = NodePath("../../../../HealthSytem")
+Self = NodePath("HeathBar")
+SelfLost = NodePath(".")
+text_num_health = NodePath("Label")
+
+[node name="HeathBar" type="TextureProgressBar" parent="CanvasLayer/Parent/MainBackGround/HeathBarLost"]
+custom_minimum_size = Vector2(5.5, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.75
+offset_top = -12.0833435
+offset_right = 4.25
+offset_bottom = 5.9166565
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+value = 100.0
+allow_greater = true
+fill_mode = 3
+texture_progress = ExtResource("24_bmdo3")
+
+[node name="Label" type="Label" parent="CanvasLayer/Parent/MainBackGround/HeathBarLost"]
+self_modulate = Color(0.78341436, 0.45402128, 0.45053303, 1)
+layout_mode = 0
+offset_left = -6.25
+offset_top = -2.499995
+offset_right = 78.750015
+offset_bottom = 35.500004
+scale = Vector2(0.325, 0.325)
+text = "100"
+label_settings = SubResource("LabelSettings_mxcnt")
+
+[node name="GoldDisplay" type="Control" parent="CanvasLayer/Parent/MainBackGround"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 131.99998
+offset_top = -84.99994
+offset_right = 170.74998
+offset_bottom = -44.99994
+grow_vertical = 0
+scale = Vector2(0.8, 0.8)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Parent/MainBackGround/GoldDisplay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Parent/MainBackGround/GoldDisplay/HBoxContainer" node_paths=PackedStringArray("animator", "interact_manager")]
+self_modulate = Color(0.6392157, 0.33333334, 0.33333334, 1)
+layout_mode = 2
+size_flags_vertical = 8
+text = "0"
+label_settings = SubResource("LabelSettings_gold")
+horizontal_alignment = 1
+script = ExtResource("14_gold")
+stats = ExtResource("3_76t66")
+animator = NodePath("../../GoldAnim")
+interact_manager = NodePath("../../../../../../InteractManager")
+
+[node name="GoldLogo" type="Label" parent="CanvasLayer/Parent/MainBackGround/GoldDisplay/HBoxContainer"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+size_flags_vertical = 8
+text = "g"
+label_settings = SubResource("LabelSettings_7kio5")
+horizontal_alignment = 1
+
+[node name="GoldAnim" type="AnimationPlayer" parent="CanvasLayer/Parent/MainBackGround/GoldDisplay"]
+root_node = NodePath("../../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_xja71")
+}
+autoplay = "Idle"
+
+[node name="Stats" type="HBoxContainer" parent="CanvasLayer/Parent/MainBackGround" node_paths=PackedStringArray("CHARISMA", "PACIENCE", "COURAGE", "DESIRE", "LUCK")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -319.0
+offset_top = -127.0
+offset_right = 217.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+script = ExtResource("17_y0m7x")
+stats = ExtResource("3_76t66")
+CHARISMA = NodePath("VBoxContainer/StatGoupe/Statistic")
+PACIENCE = NodePath("VBoxContainer/StatGoupe2/Statistic")
+COURAGE = NodePath("VBoxContainer/StatGoupe3/Statistic")
+DESIRE = NodePath("VBoxContainer2/StatGoupe4/Statistic")
+LUCK = NodePath("VBoxContainer2/StatGoupe5/Statistic")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Parent/MainBackGround/Stats"]
+layout_mode = 2
+
+[node name="StatGoupe" type="HBoxContainer" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer/StatGoupe"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+texture = ExtResource("17_alhwj")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer/StatGoupe"]
+self_modulate = Color(0.6392157, 0.33333334, 0.33333334, 1)
+layout_mode = 2
+text = "000"
+label_settings = SubResource("LabelSettings_docxm")
+
+[node name="StatisticName" type="Label" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer/StatGoupe"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+text = "CHARISMA"
+label_settings = SubResource("LabelSettings_docxm")
+
+[node name="StatGoupe2" type="HBoxContainer" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer/StatGoupe2"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+texture = ExtResource("19_y0m7x")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer/StatGoupe2"]
+self_modulate = Color(0.6392157, 0.33333334, 0.33333334, 1)
+layout_mode = 2
+text = "000"
+label_settings = SubResource("LabelSettings_8ltfu")
+
+[node name="StatisticName" type="Label" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer/StatGoupe2"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+text = "PATIENCE"
+label_settings = SubResource("LabelSettings_docxm")
+
+[node name="StatGoupe3" type="HBoxContainer" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer/StatGoupe3"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+texture = ExtResource("20_kopwk")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer/StatGoupe3"]
+self_modulate = Color(0.6392157, 0.33333334, 0.33333334, 1)
+layout_mode = 2
+text = "000"
+label_settings = SubResource("LabelSettings_7rx8s")
+
+[node name="StatisticName" type="Label" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer/StatGoupe3"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+text = "COURAGE"
+label_settings = SubResource("LabelSettings_docxm")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Parent/MainBackGround/Stats"]
+custom_minimum_size = Vector2(12.095, 0)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Parent/MainBackGround/Stats"]
+layout_mode = 2
+
+[node name="StatGoupe4" type="HBoxContainer" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer2"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer2/StatGoupe4"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+texture = ExtResource("21_bmdo3")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer2/StatGoupe4"]
+self_modulate = Color(0.6392157, 0.33333334, 0.33333334, 1)
+layout_mode = 2
+text = "000"
+label_settings = SubResource("LabelSettings_x33xg")
+
+[node name="StatisticName" type="Label" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer2/StatGoupe4"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+text = "DESIRE"
+label_settings = SubResource("LabelSettings_docxm")
+
+[node name="StatGoupe5" type="HBoxContainer" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer2"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer2/StatGoupe5"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+texture = ExtResource("22_3tivv")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer2/StatGoupe5"]
+self_modulate = Color(0.6392157, 0.33333334, 0.33333334, 1)
+layout_mode = 2
+text = "000"
+label_settings = SubResource("LabelSettings_ubwip")
+
+[node name="StatisticName" type="Label" parent="CanvasLayer/Parent/MainBackGround/Stats/VBoxContainer2/StatGoupe5"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+text = "LUCK"
+label_settings = SubResource("LabelSettings_docxm")
+
+[node name="JumpContainer" type="HBoxContainer" parent="CanvasLayer/Parent/MainBackGround" node_paths=PackedStringArray("animator", "player")]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 74.0
+offset_right = 328.0
+offset_bottom = 92.0
+scale = Vector2(2, 2)
+pivot_offset = Vector2(11.4375, 9.4375)
+script = ExtResource("23_8ltfu")
+animator = NodePath("JumpAnim")
+player = NodePath("../../../..")
+
+[node name="Jump" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/JumpContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("23_bmdo3")
+
+[node name="ItemButton" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/JumpContainer/Jump" node_paths=PackedStringArray("target_node")]
+self_modulate = Color(1, 1, 1, 0.7058824)
+layout_mode = 0
+offset_left = -9.0
+offset_top = 5.4285736
+offset_right = 1.0
+offset_bottom = 15.428574
+texture = ExtResource("33_6m4hh")
+expand_mode = 1
+script = ExtResource("31_ex7bp")
+keyboard_texture = ExtResource("31_qmvtd")
+gamepad_texture = ExtResource("33_6m4hh")
+target_node = NodePath(".")
+
+[node name="JumpName" type="Label" parent="CanvasLayer/Parent/MainBackGround/JumpContainer"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Jump"
+label_settings = SubResource("LabelSettings_bmdo3")
+uppercase = true
+
+[node name="JumpAnim" type="AnimationPlayer" parent="CanvasLayer/Parent/MainBackGround/JumpContainer"]
+libraries = {
+&"": SubResource("AnimationLibrary_8ltfu")
+}
+
+[node name="WeaponContainer" type="HBoxContainer" parent="CanvasLayer/Parent/MainBackGround" node_paths=PackedStringArray("player", "texture", "weapon_name_text", "animator")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 251.0
+offset_top = -122.0
+offset_right = 327.0
+offset_bottom = -104.0
+grow_vertical = 0
+scale = Vector2(2, 2)
+pivot_offset = Vector2(10.375, 9.25)
+script = ExtResource("26_7rx8s")
+player = NodePath("../../../..")
+texture = NodePath("Weapon")
+weapon_name_text = NodePath("WeaponName")
+animator = NodePath("WeaponAnim")
+
+[node name="Weapon" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/WeaponContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ItemButton" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/WeaponContainer/Weapon" node_paths=PackedStringArray("target_node")]
+self_modulate = Color(1, 1, 1, 0.7058824)
+layout_mode = 0
+offset_left = -9.0
+offset_top = 5.4285736
+offset_right = 1.0
+offset_bottom = 15.428574
+texture = ExtResource("34_jf12j")
+expand_mode = 1
+script = ExtResource("31_ex7bp")
+keyboard_texture = ExtResource("35_6jusc")
+gamepad_texture = ExtResource("34_jf12j")
+target_node = NodePath(".")
+
+[node name="WeaponName" type="Label" parent="CanvasLayer/Parent/MainBackGround/WeaponContainer"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+label_settings = SubResource("LabelSettings_bmdo3")
+uppercase = true
+
+[node name="WeaponAnim" type="AnimationPlayer" parent="CanvasLayer/Parent/MainBackGround/WeaponContainer"]
+libraries = {
+&"": SubResource("AnimationLibrary_e02hf")
+}
+
+[node name="ActivableItemBox" type="GridContainer" parent="CanvasLayer/Parent/MainBackGround" node_paths=PackedStringArray("slots")]
+layout_mode = 0
+offset_left = 419.0
+offset_top = 42.0
+offset_right = 516.0
+offset_bottom = 60.0
+scale = Vector2(3.5, 3.5)
+columns = 3
+script = ExtResource("29_e02hf")
+slots = [NodePath("Item1"), NodePath("Item2"), NodePath("Item3")]
+
+[node name="Item1" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+stretch_mode = 3
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item1"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="ItemButton" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item1" node_paths=PackedStringArray("target_node")]
+self_modulate = Color(1, 1, 1, 0.7058824)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 8.428574
+offset_right = 11.0
+offset_bottom = 18.428574
+texture = ExtResource("33_sdjp6")
+expand_mode = 1
+script = ExtResource("31_ex7bp")
+keyboard_texture = ExtResource("34_8ostq")
+gamepad_texture = ExtResource("33_sdjp6")
+target_node = NodePath(".")
+
+[node name="SecTime" type="Label" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item1"]
+self_modulate = Color(0.5411765, 0.44705883, 0, 1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -12.0
+offset_top = -4.5714264
+offset_right = 15.0
+offset_bottom = 5.4285736
+grow_horizontal = 0
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 0
+text = "100s"
+label_settings = SubResource("LabelSettings_ckxhd")
+horizontal_alignment = 2
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item1"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+text = "1"
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Item2" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+stretch_mode = 3
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item2"]
+layout_mode = 0
+offset_left = 4.9999847
+offset_top = 1.0
+offset_right = 14.999985
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="ItemButton" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item2" node_paths=PackedStringArray("target_node")]
+self_modulate = Color(1, 1, 1, 0.7058824)
+layout_mode = 0
+offset_left = 4.9999237
+offset_top = 7.857147
+offset_right = 14.999924
+offset_bottom = 17.857147
+texture = ExtResource("34_o37ra")
+expand_mode = 1
+script = ExtResource("31_ex7bp")
+keyboard_texture = ExtResource("36_qmvtd")
+gamepad_texture = ExtResource("33_sdjp6")
+target_node = NodePath(".")
+
+[node name="SecTime" type="Label" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item2"]
+self_modulate = Color(0.5411765, 0.44705883, 0, 1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = -4.5714264
+offset_right = 11.428558
+offset_bottom = 5.4285736
+grow_horizontal = 0
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 0
+text = "100s"
+label_settings = SubResource("LabelSettings_ckxhd")
+horizontal_alignment = 2
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item2"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -0.7857361
+offset_top = 6.4285736
+offset_right = 12.214264
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+text = "2"
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Item3" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox"]
+self_modulate = Color(0.7764706, 0.7254902, 0.45490196, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+stretch_mode = 3
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item3"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="ItemButton" type="TextureRect" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item3" node_paths=PackedStringArray("target_node")]
+self_modulate = Color(1, 1, 1, 0.7058824)
+layout_mode = 0
+offset_left = 1.1428571
+offset_top = 8.000002
+offset_right = 11.142857
+offset_bottom = 18.000002
+texture = ExtResource("35_7ipwg")
+expand_mode = 1
+script = ExtResource("31_ex7bp")
+keyboard_texture = ExtResource("38_f0uqo")
+gamepad_texture = ExtResource("35_7ipwg")
+target_node = NodePath(".")
+
+[node name="SecTime" type="Label" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item3"]
+self_modulate = Color(0.5411765, 0.44705883, 0, 1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -12.0
+offset_top = -4.857147
+offset_right = 15.0
+offset_bottom = 9.142853
+grow_horizontal = 0
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 0
+text = "100s"
+label_settings = SubResource("LabelSettings_ckxhd")
+horizontal_alignment = 2
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/MainBackGround/ActivableItemBox/Item3"]
+self_modulate = Color(0.5411765, 0.44705883, 0, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+text = "3"
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="InventoryBackGround" type="TextureRect" parent="CanvasLayer/Parent" node_paths=PackedStringArray("cells", "num_items_label", "inventory_anim", "drop_button", "item_name_label", "item_description_label", "item_type_label", "equip_button", "stat_labels", "stat_icons", "info_panel_elements")]
+self_modulate = Color(1, 1, 1, 0.78431374)
+z_index = -1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -474.0
+offset_bottom = -113.00006
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("9_8ltfu")
+script = ExtResource("10_x33xg")
+cells = [NodePath("CellsContainer/Cell1"), NodePath("CellsContainer/Cell2"), NodePath("CellsContainer/Cell3"), NodePath("CellsContainer/Cell4"), NodePath("CellsContainer/Cell5"), NodePath("CellsContainer/Cell6"), NodePath("CellsContainer/Cell7"), NodePath("CellsContainer/Cell8"), NodePath("CellsContainer/Cell9"), NodePath("CellsContainer/Cell10"), NodePath("CellsContainer/Cell11"), NodePath("CellsContainer/Cell12"), NodePath("CellsContainer/Cell13"), NodePath("CellsContainer/Cell14"), NodePath("CellsContainer/Cell15"), NodePath("CellsContainer/Cell16"), NodePath("CellsContainer/Cell17"), NodePath("CellsContainer/Cell18"), NodePath("CellsContainer/Cell19"), NodePath("CellsContainer/Cell20"), NodePath("CellsContainer/Cell21"), NodePath("CellsContainer/Cell22"), NodePath("CellsContainer/Cell23"), NodePath("CellsContainer/Cell24"), NodePath("CellsContainer/Cell25"), NodePath("CellsContainer/Cell26"), NodePath("CellsContainer/Cell27"), NodePath("CellsContainer/Cell28"), NodePath("CellsContainer/Cell29"), NodePath("CellsContainer/Cell30"), NodePath("CellsContainer/Cell31"), NodePath("CellsContainer/Cell32")]
+num_items_label = NodePath("HBoxContainer/NumItems")
+inventory_anim = NodePath("InventoryAnim")
+drop_button = NodePath("ButtonHelp/DropItemButton")
+max_items_slot = 8
+item_name_label = NodePath("DescriptionItem/TitleFrame/HBoxContainer/Title")
+item_description_label = NodePath("DescriptionItem/Description")
+item_type_label = NodePath("DescriptionItem/TitleFrame/HBoxContainer/Type")
+equip_button = NodePath("ButtonHelp/ActiveItemButton")
+stat_labels = [NodePath("DescriptionItem/HBoxContainer/StatGoupe/Statistic"), NodePath("DescriptionItem/HBoxContainer/StatGoupe2/Statistic"), NodePath("DescriptionItem/HBoxContainer/StatGoupe3/Statistic"), NodePath("DescriptionItem/HBoxContainer/StatGoupe4/Statistic"), NodePath("DescriptionItem/HBoxContainer/StatGoupe5/Statistic")]
+stat_icons = [NodePath("DescriptionItem/HBoxContainer/StatGoupe/StatVisual"), NodePath("DescriptionItem/HBoxContainer/StatGoupe2/StatVisual"), NodePath("DescriptionItem/HBoxContainer/StatGoupe3/StatVisual"), NodePath("DescriptionItem/HBoxContainer/StatGoupe4/StatVisual"), NodePath("DescriptionItem/HBoxContainer/StatGoupe5/StatVisual")]
+info_panel_elements = [NodePath("DescriptionItem"), NodePath("ButtonHelp")]
+
+[node name="CellsContainer" type="GridContainer" parent="CanvasLayer/Parent/InventoryBackGround"]
+layout_mode = 1
+offset_left = 41.0
+offset_top = 62.0
+offset_right = 133.0
+offset_bottom = 90.0
+scale = Vector2(4, 4)
+columns = 8
+
+[node name="Cell1" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell1"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell1"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell2" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell2"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell2"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell3" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell3"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell3"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell4" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell4"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell4"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell5" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell5"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell5"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell6" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell6"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell6"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell7" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell7"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell7"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell8" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell8"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell8"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell9" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell9"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell9"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell10" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell10"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell10"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell11" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell11"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell11"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell12" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell12"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell12"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell13" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell13"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell13"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell14" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell14"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell14"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell15" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell15"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell15"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell16" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell16"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell16"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell17" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell17"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell17"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell18" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell18"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell18"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell19" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell19"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell19"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell20" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell20"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell20"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell21" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell21"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell21"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell22" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell22"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell22"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell23" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell23"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell23"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell24" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell24"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell24"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell25" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell25"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell25"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell26" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell26"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell26"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell27" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell27"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell27"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell28" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell28"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell28"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell29" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell29"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell29"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell30" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell30"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell30"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell31" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell31"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="NumItem" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell31"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 0
+offset_left = -4.2142944
+offset_top = 6.4285736
+offset_right = 8.785706
+offset_bottom = 38.428574
+scale = Vector2(0.6, 0.6)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_sdjp6")
+horizontal_alignment = 1
+
+[node name="Cell32" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer"]
+self_modulate = Color(0.16470589, 0.08235294, 0.08235294, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="ItemVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/CellsContainer/Cell32"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 11.0
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Parent/InventoryBackGround"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 12.0
+offset_right = 537.0
+offset_bottom = 52.0
+
+[node name="InventoryTitle" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/HBoxContainer"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+layout_mode = 2
+size_flags_vertical = 8
+text = "ITEMS"
+label_settings = SubResource("LabelSettings_e02hf")
+
+[node name="NumItems" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/HBoxContainer"]
+self_modulate = Color(0.6392157, 0.33333334, 0.33333334, 1)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+text = "0/32"
+label_settings = SubResource("LabelSettings_xkjro")
+
+[node name="DescriptionItem" type="VBoxContainer" parent="CanvasLayer/Parent/InventoryBackGround"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -529.0
+offset_top = 22.0
+offset_right = -28.0
+offset_bottom = 209.0
+grow_horizontal = 0
+
+[node name="TitleFrame" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem"]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+custom_minimum_size = Vector2(500, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/TitleFrame"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 492.0
+offset_bottom = 48.0
+
+[node name="Title" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/TitleFrame/HBoxContainer"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+text = "ITEM NAME"
+label_settings = SubResource("LabelSettings_vioht")
+uppercase = true
+
+[node name="Type" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/TitleFrame/HBoxContainer"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+text = "ACTIVE"
+label_settings = SubResource("LabelSettings_6m4hh")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Description" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem"]
+self_modulate = Color(0.6392157, 0.33333334, 0.33333334, 1)
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Voici une superbe description digne de se nom.
+"
+label_settings = SubResource("LabelSettings_ex7bp")
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="StatGoupe" type="HBoxContainer" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer/StatGoupe"]
+layout_mode = 2
+texture = ExtResource("17_alhwj")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer/StatGoupe"]
+layout_mode = 2
+text = "+20"
+label_settings = SubResource("LabelSettings_2q06w")
+
+[node name="StatGoupe2" type="HBoxContainer" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer/StatGoupe2"]
+layout_mode = 2
+texture = ExtResource("19_y0m7x")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer/StatGoupe2"]
+layout_mode = 2
+text = "+20"
+label_settings = SubResource("LabelSettings_2q06w")
+
+[node name="StatGoupe3" type="HBoxContainer" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer/StatGoupe3"]
+layout_mode = 2
+texture = ExtResource("20_kopwk")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer/StatGoupe3"]
+layout_mode = 2
+text = "+20"
+label_settings = SubResource("LabelSettings_2q06w")
+
+[node name="StatGoupe4" type="HBoxContainer" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer/StatGoupe4"]
+layout_mode = 2
+texture = ExtResource("21_bmdo3")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer/StatGoupe4"]
+layout_mode = 2
+text = "+20"
+label_settings = SubResource("LabelSettings_2q06w")
+
+[node name="StatGoupe5" type="HBoxContainer" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer"]
+layout_mode = 2
+
+[node name="StatVisual" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer/StatGoupe5"]
+layout_mode = 2
+texture = ExtResource("22_3tivv")
+expand_mode = 3
+
+[node name="Statistic" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/DescriptionItem/HBoxContainer/StatGoupe5"]
+layout_mode = 2
+text = "+20"
+label_settings = SubResource("LabelSettings_2q06w")
+
+[node name="ButtonHelp" type="HBoxContainer" parent="CanvasLayer/Parent/InventoryBackGround"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -276.0
+offset_top = -58.0
+offset_right = -99.0
+offset_bottom = -1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ActiveItemButton" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/ButtonHelp" node_paths=PackedStringArray("target_node")]
+self_modulate = Color(0.6392157, 0.33333334, 0.33333334, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+script = ExtResource("31_ex7bp")
+keyboard_texture = ExtResource("32_2q06w")
+gamepad_texture = ExtResource("33_6m4hh")
+target_node = NodePath(".")
+
+[node name="LabelActivate" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/ButtonHelp/ActiveItemButton"]
+self_modulate = Color(0.6392157, 0.33333334, 0.33333334, 1)
+layout_mode = 0
+offset_left = 36.0
+offset_top = -1.0
+offset_right = 109.0
+offset_bottom = 31.0
+size_flags_vertical = 8
+text = "EQUIP"
+label_settings = SubResource("LabelSettings_grnuk")
+vertical_alignment = 1
+uppercase = true
+
+[node name="DropItemButton" type="TextureRect" parent="CanvasLayer/Parent/InventoryBackGround/ButtonHelp" node_paths=PackedStringArray("target_node")]
+self_modulate = Color(0.5372549, 0.49411765, 0.22352941, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+texture = ExtResource("27_7rx8s")
+script = ExtResource("31_ex7bp")
+keyboard_texture = ExtResource("34_6m4hh")
+gamepad_texture = ExtResource("35_6m4hh")
+target_node = NodePath(".")
+
+[node name="LabelDrop" type="Label" parent="CanvasLayer/Parent/InventoryBackGround/ButtonHelp/DropItemButton"]
+self_modulate = Color(0.5372549, 0.49411765, 0.22352941, 1)
+layout_mode = 0
+offset_left = 36.0
+offset_top = -1.0
+offset_right = 109.0
+offset_bottom = 31.0
+size_flags_vertical = 8
+text = "DROP"
+label_settings = SubResource("LabelSettings_grnuk")
+vertical_alignment = 1
+uppercase = true
+
+[node name="InventoryAnim" type="AnimationPlayer" parent="CanvasLayer/Parent/InventoryBackGround"]
+libraries = {
+&"": SubResource("AnimationLibrary_vioht")
+}
+autoplay = "Idle"

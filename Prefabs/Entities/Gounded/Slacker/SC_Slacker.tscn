@@ -1,0 +1,208 @@
+[gd_scene load_steps=15 format=3 uid="uid://dj17ysye2gb1k"]
+
+[ext_resource type="Script" uid="uid://bwqdh7c5rxtc1" path="res://Scripts/Entities/Ennemy/Grounded/S_Slacker.gd" id="1_6kfxc"]
+[ext_resource type="Script" uid="uid://2ouekppp3dof" path="res://Scripts/Entities/S_HealthSystem.gd" id="2_5mvnu"]
+[ext_resource type="PackedScene" uid="uid://4tnslurjf08j" path="res://Prefabs/Entities/Gounded/Slacker/SC_BubbleSlacker.tscn" id="2_n3g2k"]
+[ext_resource type="Resource" uid="uid://c0gkmpikslpqy" path="res://Ressources/Entities/MonstersStats.tres" id="3_kp5xu"]
+[ext_resource type="PackedScene" uid="uid://bbnkee3j128ge" path="res://Widgets/HUD/InGame/W_NumbersEffect.tscn" id="4_xmctg"]
+[ext_resource type="Texture2D" uid="uid://8iowbqyu4ykv" path="res://Sprites/Ennemy/Slacker/SP_Slacker.png" id="6_n3g2k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ygcx"]
+size = Vector2(26, 11.329545)
+
+[sub_resource type="Animation" id="Animation_xle1x"]
+resource_name = "Bump"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(160, 0, 32, 21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_otn07"]
+resource_name = "Fall"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(192, 0, 32, 21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_pd1ff"]
+resource_name = "Idle"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 32, 21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_2ygcx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 32, 17)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_n3g2k"]
+resource_name = "Shoot"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 32, 21), Rect2(32, 0, 32, 21), Rect2(64, 0, 32, 21), Rect2(96, 0, 32, 21), Rect2(128, 0, 32, 21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pd1ff"]
+_data = {
+&"Bump": SubResource("Animation_xle1x"),
+&"Fall": SubResource("Animation_otn07"),
+&"Idle": SubResource("Animation_pd1ff"),
+&"RESET": SubResource("Animation_2ygcx"),
+&"Shoot": SubResource("Animation_n3g2k")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n3g2k"]
+size = Vector2(1620, 540)
+
+[node name="SC_Slacker" type="CharacterBody2D" node_paths=PackedStringArray("animator", "shoot_point", "health_sytem")]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_6kfxc")
+shoot_interval = 3.0
+projectile_scene = ExtResource("2_n3g2k")
+datas = ExtResource("3_kp5xu")
+animator = NodePath("AnimationPlayer")
+shoot_point = NodePath("ShootPoint")
+health_sytem = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." node_paths=PackedStringArray("body", "sprite")]
+position = Vector2(0, 0.665)
+shape = SubResource("RectangleShape2D_2ygcx")
+script = ExtResource("2_5mvnu")
+body = NodePath("..")
+resource = ExtResource("3_kp5xu")
+numbers_effect = ExtResource("4_xmctg")
+sprite = NodePath("../Sprite2D")
+base_health = 55
+rest_time = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("6_n3g2k")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 17)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_pd1ff")
+}
+autoplay = "Idle"
+
+[node name="Area2D" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_n3g2k")
+
+[node name="ShootPoint" type="Node2D" parent="."]
+position = Vector2(9, 1)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://c04c0fpqkk8of"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_parent"]
+[ext_resource type="Script" uid="uid://bwhulpaen2g1t" path="res://Scripts/Items/Consumable/S_ItemHeal.gd" id="2_kt1xu"]
+[ext_resource type="PackedScene" uid="uid://clrc27gnrhxit" path="res://Prefabs/Items/Loots/SC_LootHeal.tscn" id="3_rybd7"]
+[ext_resource type="Texture2D" uid="uid://cpy5760lppm3a" path="res://Sprites/Items/Consomables/SP_HealPotionMedium.png" id="4_rybd7"]
+
+[node name="SC_ItemHealMedium" instance=ExtResource("1_parent")]
+
+[node name="Interact" parent="." index="1"]
+script = ExtResource("2_kt1xu")
+heal_loot_scene = ExtResource("3_rybd7")
+heal_percentage = 50.0
+item_name = "medium Desire potion"
+item_description = "Heal 50% of your maximum life."
+value = 75
+item_type = 2
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+position = Vector2(0, -2)
+texture = ExtResource("4_rybd7")

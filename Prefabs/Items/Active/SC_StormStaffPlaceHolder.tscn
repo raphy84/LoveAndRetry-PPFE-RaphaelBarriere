@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://b1d7i4yjjyuo8"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_parent"]
+[ext_resource type="Script" uid="uid://c2hbsqo265dem" path="res://Scripts/Items/Active/S_StormStaffPlaceHolder.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://dhgshhd662dlq" path="res://Sprites/Items/XXXPlaceHolderItemsXXX/staff4.png" id="3_sprite"]
+
+[node name="SC_StormStaffPlaceHolder" instance=ExtResource("1_parent")]
+
+[node name="Interact" parent="." index="1"]
+gravity = 900.0
+script = ExtResource("2_script")
+base_damage = 10.0
+knockback_force = 450.0
+effect_range = 50000.0
+item_name = "Storm Staff"
+item_description = "Releases a shockwave pushing and dealing 10 damage to all enemies."
+courage = 12
+ego = 8
+value = 160
+item_type = 1
+cooldown = 12.0
+gravity = 900.0
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+texture = ExtResource("3_sprite")

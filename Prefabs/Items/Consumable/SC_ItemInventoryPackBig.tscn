@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2yn6rgte5hsb"]
+
+[ext_resource type="PackedScene" uid="uid://cmbcpvpdwad8" path="res://Prefabs/Items/SC_ItemParent.tscn" id="1_hbsch"]
+[ext_resource type="Script" uid="uid://diwg35oa0xibd" path="res://Scripts/Items/Consumable/S_ItemInventoryPack.gd" id="2_7ren7"]
+[ext_resource type="Texture2D" uid="uid://7w44m07u5ncx" path="res://Sprites/Items/Consomables/SP_InventoryMaterialBig.png" id="3_hbsch"]
+
+[node name="SC_ItemInventoryPack" instance=ExtResource("1_hbsch")]
+
+[node name="Interact" parent="." index="1"]
+script = ExtResource("2_7ren7")
+slots_to_add = 5
+item_name = "Big Body Material"
+item_description = "Increases max inventory slots by 5."
+value = 175
+item_type = 2
+
+[node name="ItemSprite" parent="VisualManager" index="0"]
+position = Vector2(0, -2)
+texture = ExtResource("3_hbsch")
